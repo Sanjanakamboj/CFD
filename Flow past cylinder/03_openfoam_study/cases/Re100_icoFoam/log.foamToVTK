@@ -1,0 +1,42 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2512                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _87ed40d2-20251219 OPENFOAM=2512 version=2512
+Arch   : "LSB;label=32;scalar=64"
+Exec   : foamToVTK -time 80
+Date   : Jul 04 2026
+Time   : 15:10:57
+Host   : 19cc6a39dcdc
+PID    : 484
+I/O    : uncollated
+Case   : /work
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+memory pool : not available
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Initial memory 122552 kB
+Create mesh for time = 80
+
+VTK mesh topology: 0.08 s, 141296 kB
+Time: 80
+    volScalar    : p
+    volVector    : U
+    Internal  : "VTK/work_16000/internal.vtu"
+    Boundary  : "VTK/work_16000/boundary/inlet.vtp"
+    Boundary  : "VTK/work_16000/boundary/outlet.vtp"
+    Boundary  : "VTK/work_16000/boundary/top.vtp"
+    Boundary  : "VTK/work_16000/boundary/bottom.vtp"
+    Boundary  : "VTK/work_16000/boundary/cylinder.vtp"
+Wrote in 0.09 s, 168224 kB
+
+End: 0.17 s, 168224 kB (peak)
+

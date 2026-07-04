@@ -1,0 +1,24 @@
+FoamFile { version 2.0; format ascii; class dictionary; object topoSetDict; }
+
+actions
+(
+    { name f_inlet;  type faceSet; action new; source patchToFace; patch allBoundary; }
+    { name f_inlet;  type faceSet; action subset; source boxToFace; box (-8.01 -11.0 -1) (-7.99 11.0 1.1); }
+
+    { name f_outlet; type faceSet; action new; source patchToFace; patch allBoundary; }
+    { name f_outlet; type faceSet; action subset; source boxToFace; box (24.99 -11.0 -1) (25.01 11.0 1.1); }
+
+    { name f_bottom; type faceSet; action new; source patchToFace; patch allBoundary; }
+    { name f_bottom; type faceSet; action subset; source boxToFace; box (-9.0 -10.01 -1) (26.0 -9.99 1.1); }
+
+    { name f_top;    type faceSet; action new; source patchToFace; patch allBoundary; }
+    { name f_top;    type faceSet; action subset; source boxToFace; box (-9.0 9.99 -1) (26.0 10.01 1.1); }
+
+    { name f_frontback; type faceSet; action new; source normalToFace; normal (0 0 1); cos 0.9; }
+    { name f_frontback; type faceSet; action add; source normalToFace; normal (0 0 -1); cos 0.9; }
+
+    { name f_cylinder; type faceSet; action new; source patchToFace; patch allBoundary; }
+    { name f_cylinder; type faceSet; action subset; source cylinderToFace; p1 (0 0 -0.1); p2 (0 0 0.2); radius 0.6; }
+    { name f_cylinder; type faceSet; action delete; source normalToFace; normal (0 0 1); cos 0.9; }
+    { name f_cylinder; type faceSet; action delete; source normalToFace; normal (0 0 -1); cos 0.9; }
+);
