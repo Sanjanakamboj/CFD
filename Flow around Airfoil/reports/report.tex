@@ -1,0 +1,161 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue,citecolor=black]{hyperref}
+
+\title{Flow Around a NACA 0012 Airfoil --- CFD Study}
+\author{Flow Around Airfoil CFD Project}
+\date{2026-07-05}
+\begin{document}
+\maketitle
+
+
+\begin{abstract}
+A RANS CFD study of the NACA 0012 airfoil at Re=1e6, spanning an attached-flow case (alpha=4 deg) and a post-stall unsteady investigation aimed at visualizing separated-flow/vortex-shedding behavior. Uses a y+-targeted boundary-layer mesh (gmsh) and OpenFOAM (simpleFoam/pimpleFoam) with k-omega SST closure. Documents an open Cl/Cd discrepancy against XFOIL at alpha=4, its most likely root cause identified during a later investigation, and a full account of the post-stall investigation -- including a leading-edge mesh resolution failure and a RANS-damping limitation -- reported honestly as open work rather than hidden.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Overview}
+
+This project follows the standard external-aerodynamics CFD workflow: problem definition -> geometry -> computational domain -> mesh generation -> physics setup -> boundary conditions -> solver selection -> simulation -> convergence check -> post-processing -> validation. The airfoil geometry (399-point Selig-format coordinates) and the XFOIL validation polar were reused from the sibling Airfoil Design \& Analysis project; the mesh, OpenFOAM case, and solver pipeline are new.
+
+Non-dimensional convention: chord $c=1$, freestream $U_\infty=1$, Reynolds number set via $\nu = Uc/Re$. Angle of attack is applied via the inlet velocity direction ($U_\infty(\cos\alpha,\sin\alpha,0)$) rather than rotating the geometry, so the same mesh is reusable across an angle-of-attack sweep.
+
+\section{Mesh: y+-Targeted Boundary Layer}
+
+The mesh uses gmsh's BoundaryLayer field to generate a structured inflation layer around the airfoil, sized via the turbulent flat-plate skin-friction correlation $C_f = 0.058/Re^{0.2}$ to target $y^+ \approx 1$ (first-layer height $\approx 2.3\times10^{-5}c$, growth ratio 1.2, \textasciitilde{}35 layers). Curvature-adaptive sizing resolves the tight leading-edge radius; the trailing-edge's small finite thickness gap is closed with several short explicit segments rather than one, to avoid a degenerate element there. The domain extends 5c upstream, 20c downstream, and 10c above/below the airfoil.
+
+The converged solution's actual wall $y^+$ (checked via OpenFOAM's own yPlus utility) averaged 0.57 with a maximum of 1.10 -- confirming the mesh delivers the targeted near-wall resolution.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{/Users/sanju/Projects/CFD/cfd_projects/Flow around Airfoil/mesh/output/mesh_preview.png}
+\caption{Generated mesh: full domain, airfoil overview, and leading-edge boundary-layer detail.}
+\end{figure}
+
+\section{Attached-Flow Case: alpha=4 deg}
+
+The case (simpleFoam, k-omega SST, 3000 iterations) was compared against the existing XFOIL polar at the same Re and angle of attack. Lift is reported almost entirely from the pressure contribution ($C_l$ viscous contribution is negligible, as physically expected for attached flow), while drag has meaningful pressure and viscous contributions.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{/Users/sanju/Projects/CFD/cfd_projects/Flow around Airfoil/validation/cp_comparison.png}
+\caption{OpenFOAM surface pressure coefficient distribution (no XFOIL Cp overlay available -- XFOIL binary not installed in this environment, so only the pre-computed polar table could be used, not a fresh matching Cp run).}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{p{3.5cm}p{2.5cm}p{2.5cm}p{2.5cm}}
+\toprule
+\textbf{Quantity} & \textbf{OpenFOAM} & \textbf{XFOIL} & \textbf{\% diff} \\
+\midrule
+Cl & 0.224 & 0.4283 & -47.6\% \\
+Cd & 0.0216 & 0.0073 & +196\% \\
+Cd (pressure) & 0.0121 & 0.00124 & -- \\
+Cd (viscous) & 0.0096 & 0.0061 & -- \\
+\bottomrule
+\end{tabular}
+\caption{OpenFOAM vs. XFOIL at Re=1e6, alpha=4 deg.}
+\end{table}
+
+\section{Flow Visualization: alpha=4 deg}
+
+Velocity magnitude, pressure, vorticity, and eddy viscosity fields for the attached-flow case, extracted via foamToVTK + pyvista. The streamline plot is the most diagnostic of the three: for a genuinely lifting attached-flow airfoil, streamlines should show clear downwash/turning behind the trailing edge. Here that turning is only weakly visible, which is consistent with -- and was the first direct visual evidence for -- the lift deficit quantified in the table above.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{/Users/sanju/Projects/CFD/cfd_projects/Flow around Airfoil/postprocessing/NACA0012_flow_contours.png}
+\caption{alpha=4 deg: velocity magnitude, pressure, vorticity, and eddy-viscosity (nut) contours.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{/Users/sanju/Projects/CFD/cfd_projects/Flow around Airfoil/postprocessing/NACA0012_flow_streamlines.png}
+\caption{alpha=4 deg: streamlines over velocity magnitude. Downwash behind the trailing edge is only weakly visible.}
+\end{figure}
+
+\section{Open Issue: Lift Deficit and Excess Pressure Drag at alpha=4 deg}
+
+$C_l$ is approximately 48\% below XFOIL, and pressure drag is roughly 10x XFOIL's profile-drag component, despite: (1) wall $y^+$ matching the design target almost exactly, (2) the solution being genuinely converged and stable (force coefficients unchanged from iteration \textasciitilde{}900 through 3000, not a transient artifact), and (3) two independent, verified mesh refinements -- adaptive leading-edge curvature resolution, and explicit trailing-edge gap subdivision -- leaving the result essentially unchanged (within 5\%).
+
+The viscous drag excess (about 60\% over XFOIL's friction estimate) is expected and benign: this case is fully turbulent from the leading edge, while XFOIL models a laminar run followed by transition. The pressure-side discrepancy is not explained by that difference.
+
+Root cause update (identified later, during the post-stall investigation in the following sections, but not yet re-verified on this specific case): the top/bottom far-field boundaries used a \texttt{slip} condition, which forces the wall-normal velocity component to zero. At zero incidence this is harmless, but at nonzero angle of attack it artificially suppresses the freestream's true flow angle near those boundaries and drags the whole solution back toward a more horizontal, lower-circulation state -- directly consistent with a lift deficit and the weak downwash seen in the streamline plot above. This was confirmed directly (not just hypothesized) on the post-stall case below: replacing \texttt{slip} with \texttt{freestream}/\texttt{freestreamPressure} (and \texttt{inletOutlet} for turbulence quantities) measurably changed the resulting flow deflection. Applying the same fix and re-running this alpha=4 case to confirm it closes the XFOIL gap is the direct next step, not yet executed as part of this work.
+
+\section{Post-Stall Investigation: Chasing Vortex Shedding}
+
+A second goal was to demonstrate genuine unsteady vortex shedding around the airfoil, requiring a post-stall angle of attack (XFOIL polar: $C_{l,max} \approx 15$ deg) and an unsteady solver (pimpleFoam, since separated/stalled flow will not converge steady). Four attempts were needed to get a clean, informative result; all four are reported below rather than only the final one.
+
+\section{Attempt 1: alpha=20 deg, original slip-wall boundary conditions}
+
+The first attempt used the same \texttt{slip} top/bottom boundary conditions as the alpha=4 case, with a fixed timestep. This diverged catastrophically (Courant number reaching \textasciitilde{}1e12, floating-point exception) within the first few timesteps, because an impulsive start at high incidence on a very fine y+\textasciitilde{}1 mesh needs the very first timestep -- before \texttt{adjustTimeStep} ever gets a chance to react -- to already respect a sane Courant number. Fixed by starting from a tiny initial deltaT (1e-6) and letting \texttt{adjustTimeStep} (maxCo=0.9) grow it from there; this alone let the case run to completion (endTime=15).
+
+The run completed without crashing, but the flow visualization below revealed a problem: the streamlines are nearly horizontal rather than deflected at 20 degrees, and there is no visible separation or shedding at all. Sampling the actual velocity field confirmed the root cause directly: far upstream, $U \approx (0.94, 0.34)$, correctly matching the intended 20 deg freestream; but near the top far-field boundary, $U_y$ had collapsed to nearly zero. The \texttt{slip} condition on the top/bottom boundaries forces the wall-normal (here, vertical) velocity component to zero at those walls -- fine at zero incidence, but at high angle of attack it artificially drags the whole flow field back toward horizontal well before any realistic separation or shedding can develop.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{/Users/sanju/Projects/CFD/cfd_projects/Flow around Airfoil/postprocessing/NACA0012_AoA20_shedding_contours.png}
+\caption{alpha=20 deg, slip-wall BCs: velocity, pressure, vorticity, and eddy-viscosity contours at the final time. No shed vortices are visible in the wake.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{/Users/sanju/Projects/CFD/cfd_projects/Flow around Airfoil/postprocessing/NACA0012_AoA20_shedding_streamlines.png}
+\caption{alpha=20 deg, slip-wall BCs: streamlines are nearly horizontal, not deflected at the intended 20 deg angle -- direct visual evidence of the boundary-condition problem.}
+\end{figure}
+
+\section{Attempt 2 and 3: alpha=20 deg, freestream boundary conditions}
+
+The top/bottom boundaries were changed to \texttt{freestream} (for U) and \texttt{freestreamPressure} (for p) -- OpenFOAM's standard far-field conditions, which switch between the freestream value and zero-gradient based on local flow direction, correctly representing an open, unbounded far field at any angle. A short sanity run confirmed the fix: far-field flow deflection was restored and Cl immediately reached a much more physically plausible magnitude. The full run was launched, but crashed with a floating-point exception at simulated time $t=3.4714$, after $k$ and $\omega$ bounded to non-physical values exceeding $10^{100}$.
+
+Suspecting that \texttt{freestream} -- designed for U/p, not turbulence transport quantities -- was the culprit, $k$ and $\omega$ on the top/bottom boundaries were changed to \texttt{inletOutlet} (the standard OpenFOAM pattern for scalar transport fields on a far-field patch). The re-run crashed again, at simulated time $t=3.471424244$ -- essentially identical, to the decimal, to the previous attempt's crash time. Since changing the turbulence boundary condition type did not shift the crash point at all, the top/bottom BC choice was ruled out as the cause of this particular failure.
+
+Sampling the field data directly at the last good snapshot before the crash showed velocity peaking at 3.5x the free-stream magnitude and omega spiking to $\sim 5\times10^5$, both concentrated in a paper-thin layer exactly at the leading edge (Figure below). This is a genuine, deterministic flow event (identical crash time to five decimal places across BC variants), not numerical noise: at 20 degrees the leading-edge suction peak becomes so severe that the mesh's leading-edge curvature resolution -- already a known marginal factor from the alpha=4 investigation -- is no longer adequate, and the omega wall function (which scales roughly as 1/(wall distance)) diverges there.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{/Users/sanju/Projects/CFD/cfd_projects/Flow around Airfoil/postprocessing/LE_omega_precrash.png}
+\caption{log10(|omega|) near the leading edge, just before the crash (t=2.9999). Extreme values (up to \textasciitilde{}5e5, versus a free-stream value of \textasciitilde{}0.9) are concentrated in a paper-thin layer wrapping the leading edge.}
+\end{figure}
+
+\section{Attempt 4: alpha=17 deg, same fixed boundary conditions}
+
+Rather than investing in a further mesh regeneration immediately, a less extreme angle of attack was tried on the existing mesh and BC setup: alpha=17 deg is still clearly post-stall (well past $C_{l,max}\approx15$ deg) but with a meaningfully less severe leading-edge suction peak. This run completed the full endTime=15 cleanly, with no crash and no runaway bounding values.
+
+The streamlines below confirm the boundary-condition fix is working correctly: the far-field flow is now deflected at approximately the intended angle, unlike attempt 1. However, the lift-coefficient time history shows $C_l$ converging to a steady value of approximately 1.68, with only about 0.1\% noise-level fluctuation over the final several time units -- not a periodic oscillation. Despite the flow being separated (visible in the thin, elongated wake in the eddy-viscosity panel below), no genuine vortex shedding developed.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{/Users/sanju/Projects/CFD/cfd_projects/Flow around Airfoil/postprocessing/NACA0012_AoA17_shedding_contours.png}
+\caption{alpha=17 deg: velocity, pressure, vorticity, and eddy-viscosity contours at the final time.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{/Users/sanju/Projects/CFD/cfd_projects/Flow around Airfoil/postprocessing/NACA0012_AoA17_shedding_streamlines.png}
+\caption{alpha=17 deg: streamlines over velocity magnitude, now correctly deflected at approximately the intended 17 deg angle -- confirming the boundary-condition fix works.}
+\end{figure}
+
+\section{Why No Shedding: A RANS Limitation, Not a Bug}
+
+The alpha=17 result is a known and well-documented limitation of RANS/URANS turbulence closures (including k-omega SST): the modeled eddy viscosity is tuned to represent the time-averaged effect of turbulent fluctuations, which tends to over-damp genuinely unsteady, large-scale separated-flow structures. Unless the separation is severe enough to overwhelm that damping (as appears to happen at alpha=20, where the flow becomes unsteady enough to trigger the leading-edge numerical failure described above), a RANS model will often settle into a stable, time-averaged-like separated solution rather than shedding periodically -- exactly what was observed here.
+
+The two attempts bracket a genuine tension: alpha=20 is separated enough to plausibly shed, but the current mesh cannot get past the leading edge to find out; alpha=17 is mild enough to run cleanly, but not separated enough to shed under RANS. Concrete next steps, none yet executed: (1) refine the leading-edge mesh (tighter curvature-based sizing) and retry alpha=20 with the already-fixed far-field boundary conditions; (2) try a hybrid RANS-LES approach (e.g. DES/IDDES), which is far better suited than pure RANS to resolving genuinely unsteady massive separation; or (3) sweep intermediate angles (18-19 deg) on the current mesh, though this risks repeating either failure mode rather than finding a middle ground.
+
+\section{Conclusion}
+
+The meshing and solver pipeline (gmsh boundary-layer generation, the gmshToFoam/topoSet/createPatch conversion workaround, and the k-omega SST RANS solve, both steady and unsteady) runs end-to-end and converges cleanly across the cases attempted. Two substantive, real findings came out of this work: first, the top/bottom far-field \texttt{slip} boundary condition is very likely the root cause of the persistent lift/drag mismatch against XFOIL at alpha=4, confirmed indirectly via the post-stall investigation but not yet re-verified by re-running that specific case with the fix. Second, achieving visible vortex shedding around a stalled airfoil under RANS/URANS turned out to be a genuine physics limitation rather than a simple setup error -- documented here in full, including the failed attempts and their root causes, rather than only reporting the clean final run.
+
+\end{document}

@@ -1,0 +1,47 @@
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class dictionary;
+    object controlDict;
+}
+
+application     pimpleFoam;
+startFrom       startTime;
+startTime       0;
+stopAt          endTime;
+endTime         15;
+deltaT          1e-06;
+adjustTimeStep  yes;
+maxCo           0.9;
+maxDeltaT       0.002;
+writeControl    runTime;
+writeInterval   0.5;
+purgeWrite      10;
+writeFormat     ascii;
+writePrecision  6;
+writeCompression off;
+timeFormat      general;
+timePrecision   6;
+runTimeModifiable true;
+
+functions
+{
+    forceCoeffs1
+    {
+        type            forceCoeffs;
+        libs            (forces);
+        writeControl    timeStep;
+        writeInterval   1;
+        patches         (airfoil);
+        rho             rhoInf;
+        rhoInf          1;
+        liftDir         (-0.292372 0.956305 0);
+        dragDir         (0.956305 0.292372 0);
+        CofR            (0.25 0 0.05);
+        pitchAxis       (0 0 1);
+        magUInf         1.0;
+        lRef            1.0;
+        Aref            0.1;
+    }
+}
