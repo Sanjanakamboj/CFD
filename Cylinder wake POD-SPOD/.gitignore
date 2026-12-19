@@ -1,0 +1,7 @@
+# OpenFOAM run directories and large snapshot data (regenerate with the scripts)
+runs/
+data/
+*.msh
+__pycache__/
+.pytest_cache/
+.DS_Store

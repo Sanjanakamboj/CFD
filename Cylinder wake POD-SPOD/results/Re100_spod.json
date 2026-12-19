@@ -1,0 +1,61 @@
+{
+  "Re": 100.0,
+  "n_snapshots": 2000,
+  "n_cells": 39124,
+  "dt_snapshot": 0.2,
+  "n_fft": 512,
+  "n_overlap": 256,
+  "window": "hann",
+  "n_blocks": 6,
+  "df": 0.009766,
+  "nyquist_St": 2.5,
+  "St_peak_bin": 0.16602,
+  "St_peak_interp": 0.17067,
+  "St_from_Cl_zero_crossing": 0.17063,
+  "St_from_Cl_fft": 0.17063,
+  "Cl_welch_same_settings_peak_bin": 0.16602,
+  "harmonic_bins_St": [
+    0.16602,
+    0.3418,
+    0.50781
+  ],
+  "lambda1_share_of_total_at_harmonics": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "lambda1_over_lambda2_at_harmonics": [
+    12400000000.0,
+    8723000.0,
+    187400000.0
+  ],
+  "spod_energy_share_peak_bins_pm1": 0.94136,
+  "spod_mode_in_pod_span": {
+    "St0_in_modes_1_2": 1.0,
+    "St2_in_modes_3_4": 0.99998,
+    "St3_in_modes_5_6": 0.99987
+  },
+  "sensitivity": [
+    {
+      "n_fft": 256,
+      "n_blocks": 14,
+      "df": 0.019531,
+      "St_peak_bin": 0.17578,
+      "St_peak_interp": 0.17032
+    },
+    {
+      "n_fft": 512,
+      "n_blocks": 6,
+      "df": 0.009766,
+      "St_peak_bin": 0.16602,
+      "St_peak_interp": 0.17067
+    },
+    {
+      "n_fft": 1024,
+      "n_blocks": 2,
+      "df": 0.004883,
+      "St_peak_bin": 0.1709,
+      "St_peak_interp": 0.17061
+    }
+  ]
+}

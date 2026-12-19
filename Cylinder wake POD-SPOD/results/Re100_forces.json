@@ -1,0 +1,18 @@
+{
+  "Re": 100.0,
+  "t_window": [
+    200.005,
+    600.0
+  ],
+  "n_periods": 67,
+  "St_zero_crossing": 0.17063,
+  "St_fft": 0.17063,
+  "period_std_over_mean": 4.141819122921083e-06,
+  "Cd_mean": 1.4087,
+  "Cd_amplitude": 0.01096,
+  "Cd_oscillation_frequency_over_St": 2.0,
+  "Cl_amplitude": 0.3658,
+  "Cl_rms": 0.2584,
+  "Cl_amplitude_first_fifth": 0.3658,
+  "Cl_amplitude_last_fifth": 0.3658
+}
