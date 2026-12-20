@@ -4,6 +4,12 @@ A from-first-principles study of 2D flow past a circular cylinder, following how
 CFD is actually developed in research: physics first, then math, then numerics,
 then mesh, then solver, then simulation, then validation.
 
+<p align="center">
+  <a href="03_openfoam_study/Re100_flow_streamlines.png"><img src="03_openfoam_study/Re100_flow_streamlines.png" width="680" alt="Streamlines over a velocity map showing an alternating wake behind a cylinder at Re = 100"></a>
+  <br>
+  <em>At Re = 100, the white streamlines trace the wake as it bends from side to side. Colour shows the local speed.</em>
+</p>
+
 ```
 Physical Problem
       |
@@ -55,3 +61,13 @@ Non-runnable but documented future work: [`extensions_ideas.md`](extensions_idea
 | 100 | Periodic vortex shedding (laminar) | `03_openfoam_study/cases/Re100_icoFoam` |
 | 200 | Stronger unsteady vortex shedding | `03_openfoam_study/cases/Re200_icoFoam` |
 | 1000 | Turbulent wake | `03_openfoam_study/cases/Re1000_pimpleFoam_kOmegaSST` |
+
+## Drag and shedding frequency
+
+<p align="center">
+  <a href="04_research_toolkit/validation_comparison.png"><img src="04_research_toolkit/validation_comparison.png" width="760" alt="OpenFOAM drag coefficients and Strouhal numbers plotted against published ranges across Reynolds numbers"></a>
+  <br>
+  <em>Blue points show the OpenFOAM results. Grey bars mark the published reference ranges.</em>
+</p>
+
+At Re = 100, the simulated Strouhal number was **0.1607**, slightly below the reference range of 0.164–0.167. The [validation report](04_research_toolkit/report/report.pdf) gives the values for each case and examines how the mesh affects the results.

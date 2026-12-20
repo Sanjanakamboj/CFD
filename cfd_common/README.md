@@ -30,6 +30,12 @@ PY
 
 The expected means are **0.2243** for lift and **0.02161** for drag. The helper averages the final 10% of rows with equal weight. With variable time steps, a time-weighted average can differ.
 
+<p align="center">
+  <a href="airfoil_force_history.svg"><img src="airfoil_force_history.svg" width="740" alt="Lift and drag over the last 600 airfoil solver iterations, with the final 300 iterations shaded"></a>
+  <br>
+  <em>The dashed lines show the means computed above. The horizontal axis counts iterations of the steady solver.</em>
+</p>
+
 ## Working with cases
 
 - **Mesh conversion.** The [airfoil conversion script](../Flow%20around%20Airfoil/solver/run_case.py) shows how to split a merged boundary into named patches. The helpers generate dictionary text. OpenFOAM applies it with `topoSet` and `createPatch`.
