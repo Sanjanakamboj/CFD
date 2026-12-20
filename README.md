@@ -19,11 +19,23 @@ This repository brings together five CFD studies using OpenFOAM, ANSYS Fluent an
 
 The [cylinder study](Flow%20past%20cylinder/README.md) connects a Python Navier–Stokes solver with a series of two-dimensional OpenFOAM cases at Reynolds numbers (Re) of 10, 40, 100, 200 and 1,000. The wake is steady at Re = 40 and sheds alternating vortices at Re = 100. At Re = 100, the coarse and medium grids both gave a Strouhal number of **0.1607**, a dimensionless measure of the shedding frequency.
 
+<p align="center">
+  <a href="Flow%20past%20cylinder/03_openfoam_study/Re100_flow_streamlines.png"><img src="Flow%20past%20cylinder/03_openfoam_study/Re100_flow_streamlines.png" width="680" alt="White streamlines trace an oscillating low-speed wake behind the cylinder."></a>
+  <br>
+  <em>At Re = 100, the low-speed wake bends from side to side behind the cylinder.</em>
+</p>
+
 [Numerical methods](Flow%20past%20cylinder/02_numerical_methods/) · [OpenFOAM cases](Flow%20past%20cylinder/03_openfoam_study/) · [Analysis tools](Flow%20past%20cylinder/04_research_toolkit/)
 
 ### Cylinder wake modes
 
 A separate Re = 100 simulation supplies 2,000 velocity snapshots for proper orthogonal decomposition (POD) and its spectral form (SPOD). The first POD mode pair captured **95.8%** of the fluctuating kinetic energy in the wake window. The SPOD peak at a Strouhal number of 0.1707 agreed closely with the value of 0.1706 from the lift signal.
+
+<p align="center">
+  <a href="Cylinder%20wake%20POD-SPOD/figures/Re100_pod_modes.png"><img src="Cylinder%20wake%20POD-SPOD/figures/Re100_pod_modes.png" width="680" alt="Mean and instantaneous vorticity above six POD modes, arranged in pairs."></a>
+  <br>
+  <em>The first two modes capture the alternating vortices. Higher modes show finer structures.</em>
+</p>
 
 [Decomposition code](Cylinder%20wake%20POD-SPOD/podspod/) · [Energy distribution](Cylinder%20wake%20POD-SPOD/figures/Re100_pod_energy.png) · [Frequency spectrum](Cylinder%20wake%20POD-SPOD/figures/Re100_spod_spectrum.png)
 
@@ -31,11 +43,23 @@ A separate Re = 100 simulation supplies 2,000 velocity snapshots for proper orth
 
 At Re = 3,900, the study compares two-dimensional unsteady Reynolds-averaged Navier–Stokes (URANS) modelling with a coarse three-dimensional large eddy simulation (LES). Relative to a published direct numerical simulation, URANS overpredicted mean drag by **54%** and LES by **13%**. Both predicted a shorter recirculation region than the reference.
 
+<p align="center">
+  <a href="Cylinder%20wake%20URANS-LES/figures/centreline_velocity.png"><img src="Cylinder%20wake%20URANS-LES/figures/centreline_velocity.png" width="680" alt="Mean centreline velocity for URANS and LES against published cylinder wake measurements."></a>
+  <br>
+  <em>The LES curve follows the measured reverse flow more closely near the cylinder.</em>
+</p>
+
 [Case setup](Cylinder%20wake%20URANS-LES/case/) · [Wake profiles](Cylinder%20wake%20URANS-LES/figures/profiles_mean_velocity.png) · [Reference data](Cylinder%20wake%20URANS-LES/references/)
 
 ### Flow around a NACA 0012 airfoil
 
 This OpenFOAM study examines attached flow at 4° angle of attack and unsteady separation after stall at Re = 10⁶. At 4°, the computed lift coefficient was **0.224**, compared with 0.4283 from XFOIL. The report investigates the unresolved lift and drag discrepancies alongside the effects of leading-edge mesh resolution on the post-stall cases.
+
+<p align="center">
+  <a href="Flow%20around%20Airfoil/postprocessing/NACA0012_flow_streamlines.png"><img src="Flow%20around%20Airfoil/postprocessing/NACA0012_flow_streamlines.png" width="680" alt="White streamlines over a velocity map around the NACA 0012 airfoil at 4 degrees."></a>
+  <br>
+  <em>At 4° angle of attack, the flow accelerates over the upper surface near the leading edge.</em>
+</p>
 
 [Case generation](Flow%20around%20Airfoil/main.py) · [Flow contours](Flow%20around%20Airfoil/postprocessing/NACA0012_flow_contours.png) · [XFOIL comparison](Flow%20around%20Airfoil/validation/cp_comparison.png)
 
@@ -43,7 +67,13 @@ This OpenFOAM study examines attached flow at 4° angle of attack and unsteady s
 
 Six inviscid ANSYS Fluent runs compare a nozzle designed by the method of characteristics with a 15° cone on three grids each. The contoured nozzle produced straighter core flow and a **1.79% higher vacuum thrust coefficient**. The shorter cone had a narrower range of core Mach numbers. A separate laminar run failed the convergence checks and is excluded from the performance comparison.
 
-[Design code](Hypersonic%20nozzle%20Mach%206/nozzle/) · [Mach contours](Hypersonic%20nozzle%20Mach%206/figures/mach.png) · [Grid convergence](Hypersonic%20nozzle%20Mach%206/results/gci.json)
+<p align="center">
+  <a href="Hypersonic%20nozzle%20Mach%206/figures/mach.png"><img src="Hypersonic%20nozzle%20Mach%206/figures/mach.png" width="680" alt="Mach number fields in the contoured nozzle above and the 15-degree cone below."></a>
+  <br>
+  <em>Both nozzles use the same Mach colour scale. The axial scales differ.</em>
+</p>
+
+[Design code](Hypersonic%20nozzle%20Mach%206/nozzle/) · [Exit profiles](Hypersonic%20nozzle%20Mach%206/figures/exit.png) · [Grid convergence](Hypersonic%20nozzle%20Mach%206/results/gci.json)
 
 ## Shared utilities
 
