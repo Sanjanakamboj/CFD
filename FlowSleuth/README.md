@@ -50,3 +50,7 @@ The benchmark uses 12 synthetic OpenFOAM-style cases with no private data. The p
 - Confidence calibration: 10 points
 
 Ground truth is stored outside each case directory. A model receives only the case bundle, taxonomy, and extracted evidence; it never receives labels. Case 12 deliberately tests causal ordering: an unbounded convection scheme causes an overshoot and only then a Courant-number cascade.
+
+## Hackathon archive
+
+The [submission guide](SUBMISSION.md) and [draft entry](docs/submission-copy.md) document the original competition format. The draft retains the placeholder for the demo video.
