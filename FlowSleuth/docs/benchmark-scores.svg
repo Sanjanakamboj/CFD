@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="336" viewBox="0 0 900 336" role="img" aria-labelledby="title description">
+  <title id="title">FlowSleuth diagnostic scores on 12 synthetic cases</title>
+  <desc id="description">Mean scores out of 100. The keyword baseline scored 63.42, FlowSleuth v1 scored 92.09 and v2 scored 98.48. Both versions scored 50 points for diagnosis. The remaining improvement came from evidence and remediation.</desc>
+  <rect width="900" height="336" fill="#fff"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#172e44" font-size="17">
+    <text x="24" y="35" font-size="24" font-weight="700">Mean diagnostic score</text>
+    <text x="24" y="62" fill="#435867">12 synthetic OpenFOAM cases · points out of 100</text>
+    <path d="M184 98V269" stroke="#d5e1e6"/>
+    <text x="184" y="90" text-anchor="middle" fill="#435867" font-size="16">0</text>
+    <path d="M334 98V269" stroke="#d5e1e6"/>
+    <text x="334" y="90" text-anchor="middle" fill="#435867" font-size="16">25</text>
+    <path d="M484 98V269" stroke="#d5e1e6"/>
+    <text x="484" y="90" text-anchor="middle" fill="#435867" font-size="16">50</text>
+    <path d="M634 98V269" stroke="#d5e1e6"/>
+    <text x="634" y="90" text-anchor="middle" fill="#435867" font-size="16">75</text>
+    <path d="M784 98V269" stroke="#d5e1e6"/>
+    <text x="784" y="90" text-anchor="middle" fill="#435867" font-size="16">100</text>
+    <text x="164" y="131" text-anchor="end">Keyword baseline</text>
+    <rect x="184.00" y="108" width="200.00" height="34" fill="#203d67"><title>Diagnosis · 33.33 points</title></rect>
+    <rect x="384.00" y="108" width="87.50" height="34" fill="#137c81"><title>Evidence · 14.58 points</title></rect>
+    <rect x="471.50" y="108" width="60.00" height="34" fill="#e1a03a"><title>Remediation · 10.00 points</title></rect>
+    <rect x="531.50" y="108" width="33.00" height="34" fill="#8772ab"><title>Calibration · 5.50 points</title></rect>
+    <text x="816" y="131" font-weight="700">63.42</text>
+    <text x="164" y="189" text-anchor="end">FlowSleuth v1</text>
+    <rect x="184.00" y="166" width="300.00" height="34" fill="#203d67"><title>Diagnosis · 50.00 points</title></rect>
+    <rect x="484.00" y="166" width="122.92" height="34" fill="#137c81"><title>Evidence · 20.49 points</title></rect>
+    <rect x="606.92" y="166" width="78.75" height="34" fill="#e1a03a"><title>Remediation · 13.13 points</title></rect>
+    <rect x="685.67" y="166" width="50.90" height="34" fill="#8772ab"><title>Calibration · 8.48 points</title></rect>
+    <text x="816" y="189" font-weight="700">92.09</text>
+    <text x="164" y="247" text-anchor="end">FlowSleuth v2</text>
+    <rect x="184.00" y="224" width="300.00" height="34" fill="#203d67"><title>Diagnosis · 50.00 points</title></rect>
+    <rect x="484.00" y="224" width="150.00" height="34" fill="#137c81"><title>Evidence · 25.00 points</title></rect>
+    <rect x="634.00" y="224" width="90.00" height="34" fill="#e1a03a"><title>Remediation · 15.00 points</title></rect>
+    <rect x="724.00" y="224" width="50.90" height="34" fill="#8772ab"><title>Calibration · 8.48 points</title></rect>
+    <text x="816" y="247" font-weight="700">98.48</text>
+    <path d="M24 284H876" stroke="#d5e1e6"/>
+    <rect x="66" y="301" width="16" height="16" rx="2" fill="#203d67"/>
+    <text x="90" y="315">Diagnosis (50)</text>
+    <rect x="247" y="301" width="16" height="16" rx="2" fill="#137c81"/>
+    <text x="271" y="315">Evidence (25)</text>
+    <rect x="426" y="301" width="16" height="16" rx="2" fill="#e1a03a"/>
+    <text x="450" y="315">Remediation (15)</text>
+    <rect x="644" y="301" width="16" height="16" rx="2" fill="#8772ab"/>
+    <text x="668" y="315">Calibration (10)</text>
+  </g>
+</svg>

@@ -6,6 +6,14 @@ FlowSleuth reads CFD solver logs and case files to identify likely causes of fai
 
 On 12 synthetic cases, the diagnostic workflow scored **98.48/100** against a keyword baseline of **63.42/100**. An independent CFD reviewer who could not see the labels selected the same initiating cause as FlowSleuth in all 12 cases. These scores describe the synthetic benchmark. Performance on production cases remains unmeasured.
 
+<p align="center">
+  <a href="docs/benchmark-scores.svg"><img src="docs/benchmark-scores.svg" width="780" alt="Mean scores out of 100 across 12 synthetic cases. The keyword baseline scored 63.42, FlowSleuth v1 scored 92.09 and v2 scored 98.48."></a>
+  <br>
+  <em>Both versions identified all 12 initiating causes. Version 2 gained points for the evidence it cited and the actions it recommended.</em>
+</p>
+
+[Baseline scores](evaluation/results/baseline.json) · [Version 1 scores](evaluation/results/agent-v1.json) · [Version 2 scores](evaluation/results/agent-v2.json)
+
 ## How it works
 
 A CFD engineer often has to cross-reference solver logs, numerical controls, mesh checks, boundary conditions, and physical-property files before identifying the initiating failure. The loudest final error is frequently only a symptom. Manual triage can take hours, varies between reviewers, and produces advice without traceable evidence.
