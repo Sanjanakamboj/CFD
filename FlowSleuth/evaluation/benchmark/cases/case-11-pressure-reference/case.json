@@ -1,0 +1,6 @@
+{
+  "case_id": "case-11-pressure-reference",
+  "title": "Closed incompressible domain has a singular pressure system",
+  "context": "All boundaries use zero-gradient pressure and no reference cell is configured.",
+  "provenance": "Synthetic case created for the FlowSleuth benchmark; contains no private data."
+}

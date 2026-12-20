@@ -1,0 +1,5 @@
+Time = 30
+Residual oscillation observed around 0.4
+U residual increased on the last correction
+smoothSolver: Solving for Ux, Initial residual = 0.44, Final residual = 0.39, No Iterations 500
+Solver stagnated before reaching tolerance

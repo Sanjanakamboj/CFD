@@ -1,0 +1,2 @@
+inlet { type zeroGradient; }
+outlet { type fixedValue; value uniform 0; }

@@ -1,0 +1,3 @@
+Time = 0.0008
+Courant Number mean: 0.7 max: 7.9
+FOAM FATAL ERROR: negative temperature Tmin = -45.2 supplied to equation of state

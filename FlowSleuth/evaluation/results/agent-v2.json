@@ -1,0 +1,316 @@
+{
+  "metric": "mean evidence-bound diagnostic score (0-100)",
+  "case_count": 12,
+  "mean_score": 98.48,
+  "scores": [
+    {
+      "case_id": "case-01-courant",
+      "diagnosis": 50.0,
+      "evidence": 25.0,
+      "remediation": 15.0,
+      "calibration": 7.5,
+      "total": 97.5
+    },
+    {
+      "case_id": "case-02-mesh",
+      "diagnosis": 50.0,
+      "evidence": 25.0,
+      "remediation": 15.0,
+      "calibration": 8.7,
+      "total": 98.7
+    },
+    {
+      "case_id": "case-03-boundaries",
+      "diagnosis": 50.0,
+      "evidence": 25.0,
+      "remediation": 15.0,
+      "calibration": 6.9,
+      "total": 96.9
+    },
+    {
+      "case_id": "case-04-wall-treatment",
+      "diagnosis": 50.0,
+      "evidence": 25.0,
+      "remediation": 15.0,
+      "calibration": 9.4,
+      "total": 99.4
+    },
+    {
+      "case_id": "case-05-linear-solver",
+      "diagnosis": 50.0,
+      "evidence": 25.0,
+      "remediation": 15.0,
+      "calibration": 8.2,
+      "total": 98.2
+    },
+    {
+      "case_id": "case-06-relaxation",
+      "diagnosis": 50.0,
+      "evidence": 25.0,
+      "remediation": 15.0,
+      "calibration": 8.7,
+      "total": 98.7
+    },
+    {
+      "case_id": "case-07-thermo",
+      "diagnosis": 50.0,
+      "evidence": 25.0,
+      "remediation": 15.0,
+      "calibration": 8.8,
+      "total": 98.8
+    },
+    {
+      "case_id": "case-08-unsteady",
+      "diagnosis": 50.0,
+      "evidence": 25.0,
+      "remediation": 15.0,
+      "calibration": 9.2,
+      "total": 99.2
+    },
+    {
+      "case_id": "case-09-initialization",
+      "diagnosis": 50.0,
+      "evidence": 25.0,
+      "remediation": 15.0,
+      "calibration": 9.0,
+      "total": 99.0
+    },
+    {
+      "case_id": "case-10-mass-balance",
+      "diagnosis": 50.0,
+      "evidence": 25.0,
+      "remediation": 15.0,
+      "calibration": 6.9,
+      "total": 96.9
+    },
+    {
+      "case_id": "case-11-pressure-reference",
+      "diagnosis": 50.0,
+      "evidence": 25.0,
+      "remediation": 15.0,
+      "calibration": 9.0,
+      "total": 99.0
+    },
+    {
+      "case_id": "case-12-cascade",
+      "diagnosis": 50.0,
+      "evidence": 25.0,
+      "remediation": 15.0,
+      "calibration": 9.5,
+      "total": 99.5
+    }
+  ],
+  "predictions": {
+    "case-01-courant": {
+      "root_cause": "courant_instability",
+      "title": "Time step drives the Courant number beyond the stable range",
+      "confidence": 0.75,
+      "evidence_ids": [
+        "solver.log:L2"
+      ],
+      "recommended_actions": [
+        "reduce_time_step",
+        "enable_adjustable_time_step"
+      ],
+      "alternatives_considered": [
+        "invalid_thermophysical_state",
+        "boundary_condition_inconsistency"
+      ],
+      "summary": "The available evidence most strongly supports this as the initiating cause. The workflow separately down-ranked downstream symptoms.",
+      "human_approval_required": true
+    },
+    "case-02-mesh": {
+      "root_cause": "mesh_non_orthogonality",
+      "title": "Excessive mesh non-orthogonality destabilizes the discretization",
+      "confidence": 0.87,
+      "evidence_ids": [
+        "mesh-check.log:L2",
+        "mesh-check.log:L3"
+      ],
+      "recommended_actions": [
+        "repair_mesh",
+        "rerun_mesh_checks"
+      ],
+      "alternatives_considered": [
+        "linear_solver_stagnation"
+      ],
+      "summary": "The available evidence most strongly supports this as the initiating cause. The workflow separately down-ranked downstream symptoms.",
+      "human_approval_required": true
+    },
+    "case-03-boundaries": {
+      "root_cause": "boundary_condition_inconsistency",
+      "title": "Boundary conditions impose an inconsistent or over-constrained flow",
+      "confidence": 0.69,
+      "evidence_ids": [
+        "solver.log:L3",
+        "solver.log:L4"
+      ],
+      "recommended_actions": [
+        "audit_boundary_conditions",
+        "correct_pressure_velocity_pairing"
+      ],
+      "alternatives_considered": [
+        "mass_imbalance",
+        "invalid_thermophysical_state"
+      ],
+      "summary": "The available evidence most strongly supports this as the initiating cause. The workflow separately down-ranked downstream symptoms.",
+      "human_approval_required": true
+    },
+    "case-04-wall-treatment": {
+      "root_cause": "turbulence_wall_treatment_mismatch",
+      "title": "Wall treatment is inconsistent with the turbulence model or near-wall mesh",
+      "confidence": 0.94,
+      "evidence_ids": [
+        "0/nut:L1",
+        "post/yplus.log:L1"
+      ],
+      "recommended_actions": [
+        "match_wall_functions",
+        "check_y_plus"
+      ],
+      "alternatives_considered": [],
+      "summary": "The available evidence most strongly supports this as the initiating cause. The workflow separately down-ranked downstream symptoms.",
+      "human_approval_required": true
+    },
+    "case-05-linear-solver": {
+      "root_cause": "linear_solver_stagnation",
+      "title": "Linear-solver controls prevent residual reduction",
+      "confidence": 0.82,
+      "evidence_ids": [
+        "system/fvSolution:L3",
+        "solver.log:L5"
+      ],
+      "recommended_actions": [
+        "adjust_solver_tolerances",
+        "change_preconditioner"
+      ],
+      "alternatives_considered": [
+        "under_relaxation_instability",
+        "mesh_non_orthogonality"
+      ],
+      "summary": "The available evidence most strongly supports this as the initiating cause. The workflow separately down-ranked downstream symptoms.",
+      "human_approval_required": true
+    },
+    "case-06-relaxation": {
+      "root_cause": "under_relaxation_instability",
+      "title": "Aggressive under-relaxation causes nonlinear oscillation",
+      "confidence": 0.87,
+      "evidence_ids": [
+        "system/fvSolution:L4",
+        "solver.log:L2"
+      ],
+      "recommended_actions": [
+        "lower_relaxation_factors",
+        "monitor_residual_trends"
+      ],
+      "alternatives_considered": [
+        "steady_transient_mismatch",
+        "linear_solver_stagnation"
+      ],
+      "summary": "The available evidence most strongly supports this as the initiating cause. The workflow separately down-ranked downstream symptoms.",
+      "human_approval_required": true
+    },
+    "case-07-thermo": {
+      "root_cause": "invalid_thermophysical_state",
+      "title": "The configured or evolved thermophysical state is non-physical",
+      "confidence": 0.88,
+      "evidence_ids": [
+        "solver.log:L3"
+      ],
+      "recommended_actions": [
+        "validate_material_properties",
+        "bound_temperature_pressure"
+      ],
+      "alternatives_considered": [
+        "boundary_condition_inconsistency",
+        "numerical_scheme_overshoot"
+      ],
+      "summary": "The available evidence most strongly supports this as the initiating cause. The workflow separately down-ranked downstream symptoms.",
+      "human_approval_required": true
+    },
+    "case-08-unsteady": {
+      "root_cause": "steady_transient_mismatch",
+      "title": "A steady formulation is used for an intrinsically unsteady case",
+      "confidence": 0.92,
+      "evidence_ids": [
+        "system/controlDict:L1",
+        "post/forces.log:L1"
+      ],
+      "recommended_actions": [
+        "switch_to_transient_solver",
+        "estimate_physical_time_scale"
+      ],
+      "alternatives_considered": [],
+      "summary": "The available evidence most strongly supports this as the initiating cause. The workflow separately down-ranked downstream symptoms.",
+      "human_approval_required": true
+    },
+    "case-09-initialization": {
+      "root_cause": "initialization_inconsistency",
+      "title": "Initial fields are incompatible with the configured physics or boundaries",
+      "confidence": 0.9,
+      "evidence_ids": [
+        "solver.log:L1",
+        "solver.log:L2"
+      ],
+      "recommended_actions": [
+        "reinitialize_fields",
+        "validate_dimensions"
+      ],
+      "alternatives_considered": [],
+      "summary": "The available evidence most strongly supports this as the initiating cause. The workflow separately down-ranked downstream symptoms.",
+      "human_approval_required": true
+    },
+    "case-10-mass-balance": {
+      "root_cause": "mass_imbalance",
+      "title": "Inlet and outlet treatment produces a persistent global mass imbalance",
+      "confidence": 0.69,
+      "evidence_ids": [
+        "solver.log:L1"
+      ],
+      "recommended_actions": [
+        "check_mass_balance",
+        "audit_open_boundaries"
+      ],
+      "alternatives_considered": [
+        "boundary_condition_inconsistency"
+      ],
+      "summary": "The available evidence most strongly supports this as the initiating cause. The workflow separately down-ranked downstream symptoms.",
+      "human_approval_required": true
+    },
+    "case-11-pressure-reference": {
+      "root_cause": "reference_pressure_missing",
+      "title": "An incompressible pressure system lacks a valid reference",
+      "confidence": 0.9,
+      "evidence_ids": [
+        "solver.log:L1",
+        "solver.log:L2"
+      ],
+      "recommended_actions": [
+        "set_pressure_reference",
+        "check_closed_domain_constraints"
+      ],
+      "alternatives_considered": [],
+      "summary": "The available evidence most strongly supports this as the initiating cause. The workflow separately down-ranked downstream symptoms.",
+      "human_approval_required": true
+    },
+    "case-12-cascade": {
+      "root_cause": "numerical_scheme_overshoot",
+      "title": "An unbounded convection scheme creates non-physical field overshoots",
+      "confidence": 0.95,
+      "evidence_ids": [
+        "system/fvSchemes:L3",
+        "solver.log:L5"
+      ],
+      "recommended_actions": [
+        "use_bounded_scheme",
+        "inspect_gradient_quality"
+      ],
+      "alternatives_considered": [
+        "invalid_thermophysical_state",
+        "boundary_condition_inconsistency"
+      ],
+      "summary": "The available evidence most strongly supports this as the initiating cause. The workflow separately down-ranked downstream symptoms.",
+      "human_approval_required": true
+    }
+  }
+}

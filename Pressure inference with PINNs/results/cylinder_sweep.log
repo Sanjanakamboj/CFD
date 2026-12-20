@@ -1,0 +1,48 @@
+23 jobs, 2 at a time
+18:16 start --n-data 1000 --noise 0 --seed 1 --save-fields
+18:16 start --n-data 1000 --noise 0 --seed 0 --save-fields
+18:41 done  --n-data 1000 --noise 0 --seed 0 --save-fields (exit 0)
+18:41 done  --n-data 1000 --noise 0 --seed 1 --save-fields (exit 0)
+18:41 start --n-data 100 --noise 0 --seed 0
+18:41 start --n-data 1000 --noise 0 --seed 2 --save-fields
+19:05 done  --n-data 100 --noise 0 --seed 0 (exit 0)
+19:05 done  --n-data 1000 --noise 0 --seed 2 --save-fields (exit 0)
+19:05 start --n-data 250 --noise 0 --seed 0
+19:05 start --n-data 100 --noise 0 --seed 1
+19:27 done  --n-data 100 --noise 0 --seed 1 (exit 0)
+19:27 done  --n-data 250 --noise 0 --seed 0 (exit 0)
+19:27 start --n-data 500 --noise 0 --seed 0
+19:27 start --n-data 250 --noise 0 --seed 1
+19:53 done  --n-data 250 --noise 0 --seed 1 (exit 0)
+19:53 done  --n-data 500 --noise 0 --seed 0 (exit 0)
+19:53 start --n-data 500 --noise 0 --seed 1
+19:53 start --n-data 2000 --noise 0 --seed 0
+20:11 done  --n-data 500 --noise 0 --seed 1 (exit 0)
+20:11 done  --n-data 2000 --noise 0 --seed 0 (exit 0)
+20:11 start --n-data 2000 --noise 0 --seed 1
+20:11 start --n-data 4000 --noise 0 --seed 0
+20:37 done  --n-data 2000 --noise 0 --seed 1 (exit 0)
+20:37 done  --n-data 4000 --noise 0 --seed 0 (exit 0)
+20:37 start --n-data 1000 --noise 0.01 --seed 0 --save-fields
+20:37 start --n-data 4000 --noise 0 --seed 1
+20:53 done  --n-data 1000 --noise 0.01 --seed 0 --save-fields (exit 0)
+20:53 done  --n-data 4000 --noise 0 --seed 1 (exit 0)
+20:53 start --n-data 1000 --noise 0.01 --seed 1 --save-fields
+20:53 start --n-data 1000 --noise 0.03 --seed 0 --save-fields
+21:18 done  --n-data 1000 --noise 0.03 --seed 0 --save-fields (exit 0)
+21:18 done  --n-data 1000 --noise 0.01 --seed 1 --save-fields (exit 0)
+21:18 start --n-data 1000 --noise 0.03 --seed 1 --save-fields
+21:18 start --n-data 1000 --noise 0.05 --seed 0 --save-fields
+21:36 done  --n-data 1000 --noise 0.05 --seed 0 --save-fields (exit 0)
+21:36 done  --n-data 1000 --noise 0.03 --seed 1 --save-fields (exit 0)
+21:36 start --n-data 1000 --noise 0.1 --seed 0 --save-fields
+21:36 start --n-data 1000 --noise 0.05 --seed 1 --save-fields
+22:01 done  --n-data 1000 --noise 0.05 --seed 1 --save-fields (exit 0)
+22:01 done  --n-data 1000 --noise 0.1 --seed 0 --save-fields (exit 0)
+22:01 start --n-data 1000 --noise 0.1 --seed 1 --save-fields
+22:01 start --n-data 1000 --noise 0 --seed 0 --learn-nu
+22:15 done  --n-data 1000 --noise 0.1 --seed 1 --save-fields (exit 0)
+22:18 done  --n-data 1000 --noise 0 --seed 0 --learn-nu (exit 0)
+22:18 start --n-data 1000 --noise 0.01 --seed 0 --learn-nu
+22:29 done  --n-data 1000 --noise 0.01 --seed 0 --learn-nu (exit 0)
+sweep finished Sat Dec 19 22:29:11 IST 2026

@@ -1,0 +1,101 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2512                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _87ed40d2-20251219 OPENFOAM=2512 version=2512
+Arch   : "LSB;label=32;scalar=64"
+Exec   : simpleFoam
+Date   : Dec 19 2026
+Time   : 11:54:03
+Host   : 8c9007866190
+PID    : 486
+I/O    : uncollated
+Case   : /work
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+memory pool : not available
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Create mesh for time = 0
+
+
+SIMPLE: convergence criteria
+    field p	 tolerance 1e-07
+    field U	 tolerance 1e-08
+
+Reading field p
+
+Reading field U
+
+Reading/calculating face flux field phi
+
+Selecting incompressible transport model Newtonian
+Selecting turbulence model type laminar
+...
+    CmPitch:	-1.386323455e-09	-1.018126889e-18	-1.386323454e-09	0
+    CmRoll:	-8.13832604e-22	-1.655778605e-21	8.419460014e-22	0
+    CmYaw:	-1.633610705e-22	1.300811157e-23	-1.76369182e-22	0
+    Cs:	1.631485243e-21	3.958657883e-21	-2.32717264e-21	0
+    Cs(f):	6.523815509e-22	1.992337053e-21	-1.339955502e-21	0
+    Cs(r):	9.791036919e-22	1.96632083e-21	-9.87217138e-22	0
+
+Time = 7088
+
+smoothSolver:  Solving for Ux, Initial residual = 5.939446639e-09, Final residual = 4.294961243e-10, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 1.00143837e-08, Final residual = 6.850677102e-10, No Iterations 2
+GAMG:  Solving for p, Initial residual = 3.788998671e-09, Final residual = 1.08782466e-10, No Iterations 9
+GAMG:  Solving for p, Initial residual = 3.508230278e-10, Final residual = 8.48559548e-11, No Iterations 4
+time step continuity errors : sum local = 1.44353608e-13, global = -1.023195054e-14, cumulative = -4.68441682e-06
+ExecutionTime = 2635.57 s  ClockTime = 2846 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	1.565030182	1.02688495	0.5381452313	0
+    Cd(f):	0.7825150908	0.5134424752	0.2690726156	0
+    Cd(r):	0.7825150908	0.5134424752	0.2690726156	0
+    Cl:	-8.698219221e-09	-6.463968864e-09	-2.234250357e-09	0
+    Cl(f):	-5.733148177e-09	-3.231984432e-09	-2.501163745e-09	0
+    Cl(r):	-2.965071044e-09	-3.231984432e-09	2.669133881e-10	0
+    CmPitch:	-1.384038567e-09	-3.307446581e-20	-1.384038566e-09	0
+    CmRoll:	-8.138325948e-22	-1.655778604e-21	8.419460089e-22	0
+    CmYaw:	-1.633610687e-22	1.300811463e-23	-1.763691833e-22	0
+    Cs:	1.631485213e-21	3.958657803e-21	-2.32717259e-21	0
+    Cs(f):	6.523815381e-22	1.992337016e-21	-1.339955478e-21	0
+    Cs(r):	9.791036754e-22	1.966320787e-21	-9.872171116e-22	0
+
+Time = 7089
+
+smoothSolver:  Solving for Ux, Initial residual = 5.929619508e-09, Final residual = 4.287855857e-10, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 9.997801753e-09, Final residual = 6.839336777e-10, No Iterations 2
+GAMG:  Solving for p, Initial residual = 3.783228428e-09, Final residual = 1.066696914e-10, No Iterations 9
+GAMG:  Solving for p, Initial residual = 3.483453874e-10, Final residual = 8.272564281e-11, No Iterations 4
+time step continuity errors : sum local = 1.407332082e-13, global = -9.90550578e-15, cumulative = -4.68441683e-06
+ExecutionTime = 2635.91 s  ClockTime = 2847 s
+
+
+SIMPLE solution converged in 7089 iterations
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	1.565030175	1.02688495	0.5381452244	0
+    Cd(f):	0.7825150874	0.5134424752	0.2690726122	0
+    Cd(r):	0.7825150874	0.5134424752	0.2690726122	0
+    Cl:	-8.683974055e-09	-6.453402129e-09	-2.230571926e-09	0
+    Cl(f):	-5.723744555e-09	-3.226701064e-09	-2.49704349e-09	0
+    Cl(r):	-2.9602295e-09	-3.226701064e-09	2.664715644e-10	0
+    CmPitch:	-1.381757528e-09	-1.094444399e-19	-1.381757527e-09	0
+    CmRoll:	-8.138325857e-22	-1.655778602e-21	8.419460165e-22	0
+    CmYaw:	-1.633610669e-22	1.300811768e-23	-1.763691845e-22	0
+    Cs:	1.631485184e-21	3.958657724e-21	-2.32717254e-21	0
+    Cs(f):	6.523815252e-22	1.99233698e-21	-1.339955454e-21	0
+    Cs(r):	9.79103659e-22	1.966320744e-21	-9.872170852e-22	0
+
+End
+

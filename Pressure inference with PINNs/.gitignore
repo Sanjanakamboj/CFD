@@ -1,0 +1,20 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+# OpenFOAM run output (the extracted reference fields live in data/)
+openfoam/*/[1-9]*/
+openfoam/*/0.orig/
+openfoam/*/constant/polyMesh/
+openfoam/*/postProcessing/
+openfoam/*/processor*/
+openfoam/*/log.*
+!openfoam/*/logs/
+results/*.pt
+# trained weights and full PINN field dumps (regenerable); keep the ones the figures use
+results/**/*.pt
+results/cylinder/*_fields.npz
+!results/cylinder/N1000_noise0_seed0_fields.npz
+!results/cylinder/N1000_noise0.05_seed0_fields.npz
+results/cylinder/logs/

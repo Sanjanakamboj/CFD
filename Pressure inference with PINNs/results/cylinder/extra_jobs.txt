@@ -1,0 +1,8 @@
+--n-data 10 --noise 0 --seed 0
+--n-data 10 --noise 0 --seed 1
+--n-data 25 --noise 0 --seed 0
+--n-data 25 --noise 0 --seed 1
+--n-data 50 --noise 0 --seed 0
+--n-data 50 --noise 0 --seed 1
+--n-data 100 --noise 0.05 --seed 0
+--n-data 4000 --noise 0.05 --seed 0

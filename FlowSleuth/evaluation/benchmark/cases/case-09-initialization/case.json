@@ -1,0 +1,6 @@
+{
+  "case_id": "case-09-initialization",
+  "title": "Initial velocity field has incompatible dimensions",
+  "context": "A field copied from another case was edited manually before startup.",
+  "provenance": "Synthetic case created for the FlowSleuth benchmark; contains no private data."
+}

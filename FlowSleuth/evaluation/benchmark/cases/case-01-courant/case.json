@@ -1,0 +1,6 @@
+{
+  "case_id": "case-01-courant",
+  "title": "Transient run diverges after the first step",
+  "context": "Incompressible external-aerodynamics startup from a uniform field.",
+  "provenance": "Synthetic case created for the FlowSleuth benchmark; contains no private data."
+}

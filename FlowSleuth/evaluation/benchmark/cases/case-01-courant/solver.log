@@ -1,0 +1,4 @@
+Time = 0.02
+Courant Number mean: 0.81 max: 12.6
+smoothSolver: Solving for Ux, Initial residual = 0.91
+FOAM FATAL ERROR: Floating point exception

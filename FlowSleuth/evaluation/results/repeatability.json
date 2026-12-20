@@ -1,0 +1,16 @@
+{
+  "repeats": 5,
+  "baseline": {
+    "mean_score": 63.42,
+    "unique_output_digests": [
+      "c7dbf4c7642329c3243642de91e0c2ca9e427b593e4d7b2cfb3b5360c2f7fe45"
+    ]
+  },
+  "agent": {
+    "mean_score": 98.48,
+    "unique_output_digests": [
+      "fd71944860404160fa5fa64d6ad667108c06f64f1e16e12f011eb1df85ecb193"
+    ]
+  },
+  "repeatable": true
+}

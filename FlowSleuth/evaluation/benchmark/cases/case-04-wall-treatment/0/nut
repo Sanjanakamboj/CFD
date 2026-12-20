@@ -1,0 +1,1 @@
+airfoil { type nutWallFunction; value uniform 0; }

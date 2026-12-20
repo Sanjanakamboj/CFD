@@ -1,0 +1,6 @@
+{
+  "case_id": "case-02-mesh",
+  "title": "Pressure solution fails on a distorted mesh",
+  "context": "A snappyHexMesh case was run before resolving all mesh-quality warnings.",
+  "provenance": "Synthetic case created for the FlowSleuth benchmark; contains no private data."
+}

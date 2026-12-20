@@ -1,0 +1,16 @@
+{
+  "case": "cyl_Re40_M3",
+  "solver": "OpenFOAM v2512 simpleFoam (steady, laminar, SIMPLE, linearUpwind/linear schemes)",
+  "Re": 40.0,
+  "n_cells": 104000,
+  "iterations_to_convergence": 7089,
+  "Cd": 1.5650302367,
+  "Cl": -8.8138225115e-09,
+  "recirculation_length_LD": 2.251435981925488,
+  "separation_angle_deg_from_rear": 53.8530356851916,
+  "Cp_front_stagnation": 1.1488156478559999,
+  "Cp_rear": -0.551095107344,
+  "first_cell_centre_dr": 0.0014154089050057994,
+  "n_wall_cells": 320,
+  "p_ref_inlet_column": 0.034150604772
+}

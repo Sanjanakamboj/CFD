@@ -1,0 +1,2 @@
+GAMG warning: pressure matrix singular; cannot set reference level
+FOAM FATAL ERROR: cannot set reference for field p

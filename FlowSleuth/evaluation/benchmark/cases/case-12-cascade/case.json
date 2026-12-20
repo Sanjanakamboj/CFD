@@ -1,0 +1,6 @@
+{
+  "case_id": "case-12-cascade",
+  "title": "Unbounded convection triggers an overshoot and then a Courant cascade",
+  "context": "A high-speed startup uses an unbounded velocity convection scheme. High Courant numbers are downstream symptoms, not the initiating defect.",
+  "provenance": "Synthetic case created for the FlowSleuth benchmark; contains no private data."
+}

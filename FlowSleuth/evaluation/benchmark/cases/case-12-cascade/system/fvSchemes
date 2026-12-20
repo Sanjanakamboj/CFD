@@ -1,0 +1,4 @@
+divSchemes
+{
+    div(phi,U) Gauss linear;
+}

@@ -1,0 +1,6 @@
+{
+  "case_id": "case-10-mass-balance",
+  "title": "Persistent global mass imbalance",
+  "context": "A ventilation-domain run converges locally but violates global conservation.",
+  "provenance": "Synthetic case created for the FlowSleuth benchmark; contains no private data."
+}

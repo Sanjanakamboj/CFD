@@ -1,0 +1,442 @@
+{
+  "schema_version": 1,
+  "reviewer_id": "reviewer-01",
+  "review_status": "complete",
+  "review_scope": "label-blind review of the fixed 12-case synthetic benchmark",
+  "case_count": 12,
+  "root_cause_agreement_with_sealed_truth": {
+    "count": 12,
+    "total": 12,
+    "rate": 1.0
+  },
+  "root_cause_agreement_with_flowsleuth": {
+    "count": 12,
+    "total": 12,
+    "rate": 1.0
+  },
+  "reviewer_sufficiency": {
+    "sufficient_count": 12,
+    "total": 12
+  },
+  "mean_reviewer_confidence": 0.9767,
+  "citation_address_validity": {
+    "count": 41,
+    "total": 42
+  },
+  "sealed_minimum_evidence_coverage": {
+    "count": 21,
+    "total": 21
+  },
+  "additional_context_citation_count": 20,
+  "disagreements": [],
+  "evidence_address_discrepancies": [
+    {
+      "review_id": "review-b4d47f76",
+      "case_id": "case-11-pressure-reference",
+      "invalid_evidence_ids": [
+        "system/fvSolution:L2"
+      ]
+    }
+  ],
+  "source_hashes_sha256": {
+    "returned-zip": "34efe8f9ab9774f6c04a099129c4ad7e11a244e88b05a6fdf2439d013a4869da",
+    "returned-workbook": "0a2241034a3760a0ecfaadf1fdfb1081d359183487f293b45536ae5a572f37ad",
+    "returned-declaration": "3a20bfe93e0380256af4fcac3954b74f5aec40efacc152d292018aaa89988779"
+  },
+  "cases": [
+    {
+      "review_id": "review-07c1dbc7",
+      "case_id": "case-09-initialization",
+      "reviewer_root_cause": "initialization_inconsistency",
+      "sealed_root_cause": "initialization_inconsistency",
+      "agent_root_cause": "initialization_inconsistency",
+      "agrees_with_sealed_truth": true,
+      "agrees_with_agent": true,
+      "confidence": 0.96,
+      "case_is_sufficient": true,
+      "reviewer_evidence_ids": [
+        "0/U:L1",
+        "solver.log:L1",
+        "solver.log:L2"
+      ],
+      "address_valid_reviewer_evidence_ids": [
+        "0/U:L1",
+        "solver.log:L1",
+        "solver.log:L2"
+      ],
+      "invalid_evidence_ids": [],
+      "sealed_minimum_evidence_ids": [
+        "solver.log:L1",
+        "solver.log:L2"
+      ],
+      "missing_minimum_evidence_ids": [],
+      "additional_context_evidence_ids": [
+        "0/U:L1"
+      ],
+      "notes": "The U field initalized shows inconsistent dimensions, and the solver reports this dimension mismatch. The failure doesn’t represent the solver failure rather an initilization or a field definition inconsistency."
+    },
+    {
+      "review_id": "review-4c388b71",
+      "case_id": "case-10-mass-balance",
+      "reviewer_root_cause": "mass_imbalance",
+      "sealed_root_cause": "mass_imbalance",
+      "agent_root_cause": "mass_imbalance",
+      "agrees_with_sealed_truth": true,
+      "agrees_with_agent": true,
+      "confidence": 0.99,
+      "case_is_sufficient": true,
+      "reviewer_evidence_ids": [
+        "post/fluxes.log:L1",
+        "post/fluxes.log:L2",
+        "solver.log:L1",
+        "solver.log:L2"
+      ],
+      "address_valid_reviewer_evidence_ids": [
+        "post/fluxes.log:L1",
+        "post/fluxes.log:L2",
+        "solver.log:L1",
+        "solver.log:L2"
+      ],
+      "invalid_evidence_ids": [],
+      "sealed_minimum_evidence_ids": [
+        "solver.log:L1"
+      ],
+      "missing_minimum_evidence_ids": [],
+      "additional_context_evidence_ids": [
+        "post/fluxes.log:L1",
+        "post/fluxes.log:L2",
+        "solver.log:L2"
+      ],
+      "notes": "the inlet and outlet flow have a difference in magnitude (1.00 vs 0.71 kg/s), following with global continuity error and the conservation check failed."
+    },
+    {
+      "review_id": "review-72b39a38",
+      "case_id": "case-04-wall-treatment",
+      "reviewer_root_cause": "turbulence_wall_treatment_mismatch",
+      "sealed_root_cause": "turbulence_wall_treatment_mismatch",
+      "agent_root_cause": "turbulence_wall_treatment_mismatch",
+      "agrees_with_sealed_truth": true,
+      "agrees_with_agent": true,
+      "confidence": 0.99,
+      "case_is_sufficient": true,
+      "reviewer_evidence_ids": [
+        "0/nut:L1",
+        "post/yplus.log:L1"
+      ],
+      "address_valid_reviewer_evidence_ids": [
+        "0/nut:L1",
+        "post/yplus.log:L1"
+      ],
+      "invalid_evidence_ids": [],
+      "sealed_minimum_evidence_ids": [
+        "0/nut:L1",
+        "post/yplus.log:L1"
+      ],
+      "missing_minimum_evidence_ids": [],
+      "additional_context_evidence_ids": [],
+      "notes": "nutWallFunction is applied when the wall y+ varies from 2.1 to 840 and has a mean value of 311, which has a near wall resolution mismatch."
+    },
+    {
+      "review_id": "review-801f0be3",
+      "case_id": "case-07-thermo",
+      "reviewer_root_cause": "invalid_thermophysical_state",
+      "sealed_root_cause": "invalid_thermophysical_state",
+      "agent_root_cause": "invalid_thermophysical_state",
+      "agrees_with_sealed_truth": true,
+      "agrees_with_agent": true,
+      "confidence": 0.98,
+      "case_is_sufficient": true,
+      "reviewer_evidence_ids": [
+        "constant/thermophysicalProperties:L1",
+        "solver.log:L3"
+      ],
+      "address_valid_reviewer_evidence_ids": [
+        "constant/thermophysicalProperties:L1",
+        "solver.log:L3"
+      ],
+      "invalid_evidence_ids": [],
+      "sealed_minimum_evidence_ids": [
+        "solver.log:L3"
+      ],
+      "missing_minimum_evidence_ids": [],
+      "additional_context_evidence_ids": [
+        "constant/thermophysicalProperties:L1"
+      ],
+      "notes": "The themophysical definition is defined, but as the evolution occurs as the T reaches -45.2 and is rejected by equation of state. The elevated Courant number at L2 is not sufficient by itself."
+    },
+    {
+      "review_id": "review-8aa9cb13",
+      "case_id": "case-12-cascade",
+      "reviewer_root_cause": "numerical_scheme_overshoot",
+      "sealed_root_cause": "numerical_scheme_overshoot",
+      "agent_root_cause": "numerical_scheme_overshoot",
+      "agrees_with_sealed_truth": true,
+      "agrees_with_agent": true,
+      "confidence": 0.98,
+      "case_is_sufficient": true,
+      "reviewer_evidence_ids": [
+        "system/fvSchemes:L3",
+        "solver.log:L4",
+        "solver.log:L5"
+      ],
+      "address_valid_reviewer_evidence_ids": [
+        "system/fvSchemes:L3",
+        "solver.log:L4",
+        "solver.log:L5"
+      ],
+      "invalid_evidence_ids": [],
+      "sealed_minimum_evidence_ids": [
+        "solver.log:L5",
+        "system/fvSchemes:L3"
+      ],
+      "missing_minimum_evidence_ids": [],
+      "additional_context_evidence_ids": [
+        "solver.log:L4"
+      ],
+      "notes": "The velocity convection term uses Gauss linear scheme, and the subsequent boundedness check reports a velocity overshoot. A floating-point exception is observed."
+    },
+    {
+      "review_id": "review-acd7ef4c",
+      "case_id": "case-01-courant",
+      "reviewer_root_cause": "courant_instability",
+      "sealed_root_cause": "courant_instability",
+      "agent_root_cause": "courant_instability",
+      "agrees_with_sealed_truth": true,
+      "agrees_with_agent": true,
+      "confidence": 0.99,
+      "case_is_sufficient": true,
+      "reviewer_evidence_ids": [
+        "system/controlDict:L3",
+        "system/controlDict:L4",
+        "system/controlDict:L5",
+        "solver.log:L1",
+        "solver.log:L2"
+      ],
+      "address_valid_reviewer_evidence_ids": [
+        "system/controlDict:L3",
+        "system/controlDict:L4",
+        "system/controlDict:L5",
+        "solver.log:L1",
+        "solver.log:L2"
+      ],
+      "invalid_evidence_ids": [],
+      "sealed_minimum_evidence_ids": [
+        "solver.log:L2"
+      ],
+      "missing_minimum_evidence_ids": [],
+      "additional_context_evidence_ids": [
+        "solver.log:L1",
+        "system/controlDict:L3",
+        "system/controlDict:L4",
+        "system/controlDict:L5"
+      ],
+      "notes": "deltaT is fixed at 0.02 and adjustment is disabled and maxCo is set to 1, while the reported maximum Courant number reaches 12.6."
+    },
+    {
+      "review_id": "review-ae128909",
+      "case_id": "case-02-mesh",
+      "reviewer_root_cause": "mesh_non_orthogonality",
+      "sealed_root_cause": "mesh_non_orthogonality",
+      "agent_root_cause": "mesh_non_orthogonality",
+      "agrees_with_sealed_truth": true,
+      "agrees_with_agent": true,
+      "confidence": 0.99,
+      "case_is_sufficient": true,
+      "reviewer_evidence_ids": [
+        "mesh-check.log:L2",
+        "mesh-check.log:L3",
+        "solver.log:L2",
+        "solver.log:L3"
+      ],
+      "address_valid_reviewer_evidence_ids": [
+        "mesh-check.log:L2",
+        "mesh-check.log:L3",
+        "solver.log:L2",
+        "solver.log:L3"
+      ],
+      "invalid_evidence_ids": [],
+      "sealed_minimum_evidence_ids": [
+        "mesh-check.log:L2",
+        "mesh-check.log:L3"
+      ],
+      "missing_minimum_evidence_ids": [],
+      "additional_context_evidence_ids": [
+        "solver.log:L2",
+        "solver.log:L3"
+      ],
+      "notes": "The mesh contains non-orthogonality with 82.4 which results in failure of mesh. The pressure solving stagnates after 350 iterations with reduction in residual."
+    },
+    {
+      "review_id": "review-b4d47f76",
+      "case_id": "case-11-pressure-reference",
+      "reviewer_root_cause": "reference_pressure_missing",
+      "sealed_root_cause": "reference_pressure_missing",
+      "agent_root_cause": "reference_pressure_missing",
+      "agrees_with_sealed_truth": true,
+      "agrees_with_agent": true,
+      "confidence": 0.99,
+      "case_is_sufficient": true,
+      "reviewer_evidence_ids": [
+        "solver.log:L1",
+        "solver.log:L2",
+        "system/fvSolution:L1",
+        "system/fvSolution:L2"
+      ],
+      "address_valid_reviewer_evidence_ids": [
+        "solver.log:L1",
+        "solver.log:L2",
+        "system/fvSolution:L1"
+      ],
+      "invalid_evidence_ids": [
+        "system/fvSolution:L2"
+      ],
+      "sealed_minimum_evidence_ids": [
+        "solver.log:L1",
+        "solver.log:L2"
+      ],
+      "missing_minimum_evidence_ids": [],
+      "additional_context_evidence_ids": [
+        "system/fvSolution:L1"
+      ],
+      "notes": "The pressure matrix is singular because a valid reference level can't be set and solver explicitly reports inability to reference for pressure."
+    },
+    {
+      "review_id": "review-cdc1d1eb",
+      "case_id": "case-03-boundaries",
+      "reviewer_root_cause": "boundary_condition_inconsistency",
+      "sealed_root_cause": "boundary_condition_inconsistency",
+      "agent_root_cause": "boundary_condition_inconsistency",
+      "agrees_with_sealed_truth": true,
+      "agrees_with_agent": true,
+      "confidence": 0.88,
+      "case_is_sufficient": true,
+      "reviewer_evidence_ids": [
+        "0/p:L1",
+        "0/p:L2",
+        "solver.log:L3",
+        "solver.log:L4"
+      ],
+      "address_valid_reviewer_evidence_ids": [
+        "0/p:L1",
+        "0/p:L2",
+        "solver.log:L3",
+        "solver.log:L4"
+      ],
+      "invalid_evidence_ids": [],
+      "sealed_minimum_evidence_ids": [
+        "solver.log:L3",
+        "solver.log:L4"
+      ],
+      "missing_minimum_evidence_ids": [],
+      "additional_context_evidence_ids": [
+        "0/p:L1",
+        "0/p:L2"
+      ],
+      "notes": "The boundary conditions at the inlet is zeroGradient and fixedValue 0 at the outlet. The reverse outflow is observed for 38% and large imbalance in continuity is observed. The boundary treatment is inconsistent with resulting flow."
+    },
+    {
+      "review_id": "review-e8a05a92",
+      "case_id": "case-05-linear-solver",
+      "reviewer_root_cause": "linear_solver_stagnation",
+      "sealed_root_cause": "linear_solver_stagnation",
+      "agent_root_cause": "linear_solver_stagnation",
+      "agrees_with_sealed_truth": true,
+      "agrees_with_agent": true,
+      "confidence": 0.99,
+      "case_is_sufficient": true,
+      "reviewer_evidence_ids": [
+        "system/fvSolution:L3",
+        "solver.log:L4",
+        "solver.log:L5"
+      ],
+      "address_valid_reviewer_evidence_ids": [
+        "system/fvSolution:L3",
+        "solver.log:L4",
+        "solver.log:L5"
+      ],
+      "invalid_evidence_ids": [],
+      "sealed_minimum_evidence_ids": [
+        "solver.log:L5",
+        "system/fvSolution:L3"
+      ],
+      "missing_minimum_evidence_ids": [],
+      "additional_context_evidence_ids": [
+        "solver.log:L4"
+      ],
+      "notes": "The U linear solver is driven with high tolerance with reTOL0, reaches 500 iterations and stagnation occurs before tolerance."
+    },
+    {
+      "review_id": "review-eac0a65c",
+      "case_id": "case-06-relaxation",
+      "reviewer_root_cause": "under_relaxation_instability",
+      "sealed_root_cause": "under_relaxation_instability",
+      "agent_root_cause": "under_relaxation_instability",
+      "agrees_with_sealed_truth": true,
+      "agrees_with_agent": true,
+      "confidence": 0.99,
+      "case_is_sufficient": true,
+      "reviewer_evidence_ids": [
+        "system/fvSolution:L3",
+        "system/fvSolution:L4",
+        "solver.log:L1",
+        "solver.log:L2"
+      ],
+      "address_valid_reviewer_evidence_ids": [
+        "system/fvSolution:L3",
+        "system/fvSolution:L4",
+        "solver.log:L1",
+        "solver.log:L2"
+      ],
+      "invalid_evidence_ids": [],
+      "sealed_minimum_evidence_ids": [
+        "solver.log:L2",
+        "system/fvSolution:L4"
+      ],
+      "missing_minimum_evidence_ids": [],
+      "additional_context_evidence_ids": [
+        "solver.log:L1",
+        "system/fvSolution:L3"
+      ],
+      "notes": "Aggressive relaxation factors (p=0.91, U=0.95) coincide with persistent residual oscillation and growth of the U residual."
+    },
+    {
+      "review_id": "review-ec5b017b",
+      "case_id": "case-08-unsteady",
+      "reviewer_root_cause": "steady_transient_mismatch",
+      "sealed_root_cause": "steady_transient_mismatch",
+      "agent_root_cause": "steady_transient_mismatch",
+      "agrees_with_sealed_truth": true,
+      "agrees_with_agent": true,
+      "confidence": 0.99,
+      "case_is_sufficient": true,
+      "reviewer_evidence_ids": [
+        "post/forces.log:L1",
+        "post/forces.log:L2",
+        "system/controlDict:L1",
+        "system/controlDict:L2"
+      ],
+      "address_valid_reviewer_evidence_ids": [
+        "post/forces.log:L1",
+        "post/forces.log:L2",
+        "system/controlDict:L1",
+        "system/controlDict:L2"
+      ],
+      "invalid_evidence_ids": [],
+      "sealed_minimum_evidence_ids": [
+        "post/forces.log:L1",
+        "system/controlDict:L1"
+      ],
+      "missing_minimum_evidence_ids": [],
+      "additional_context_evidence_ids": [
+        "post/forces.log:L2",
+        "system/controlDict:L2"
+      ],
+      "notes": "The force signal is periodic and phase-coherent, consistent with vortex shedding, while the case is configured with steady simpleFoam."
+    }
+  ],
+  "limitations": [
+    "The benchmark cases and sealed labels were created by the participant.",
+    "This review checks the locked benchmark labels; it is not production validation or a test on independently authored cases.",
+    "Citation validity here means the referenced file and line exist; semantic judgment remains the reviewer's responsibility."
+  ]
+}

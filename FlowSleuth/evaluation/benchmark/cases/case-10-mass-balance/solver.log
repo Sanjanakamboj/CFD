@@ -1,0 +1,2 @@
+time step continuity errors : sum local = 0.004, global = 0.29, cumulative = 3.10e+01
+Residual targets reached but conservation check failed

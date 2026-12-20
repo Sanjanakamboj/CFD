@@ -1,0 +1,4 @@
+Time = 220
+Courant Number mean: 0.6 max: 6.4
+Reverse flow detected on 38 percent of outlet faces
+time step continuity errors : sum local = 0.24, global = 0.19, cumulative = 1.42e+02

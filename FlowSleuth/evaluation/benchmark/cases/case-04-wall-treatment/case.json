@@ -1,0 +1,6 @@
+{
+  "case_id": "case-04-wall-treatment",
+  "title": "Near-wall turbulence treatment is outside its valid range",
+  "context": "A high-Reynolds-number airfoil mesh was reused with a low-Re wall treatment.",
+  "provenance": "Synthetic case created for the FlowSleuth benchmark; contains no private data."
+}

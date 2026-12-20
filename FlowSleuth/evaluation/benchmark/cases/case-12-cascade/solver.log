@@ -1,0 +1,6 @@
+Time = 0.001
+Courant Number mean: 0.7 max: 9.8
+Time = 0.002
+Courant Number mean: 1.4 max: 18.2
+boundedness check failed: velocity overshoot; max(U) = 2.4e+04
+FOAM FATAL ERROR: Floating point exception

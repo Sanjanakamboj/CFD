@@ -1,0 +1,19 @@
+{
+  "packet_version": 1,
+  "disclosure": "Published only after the completed review was returned and locked.",
+  "benchmark_case_count": 12,
+  "mapping": [
+    {"review_id": "review-07c1dbc7", "source_case_id": "case-09-initialization"},
+    {"review_id": "review-4c388b71", "source_case_id": "case-10-mass-balance"},
+    {"review_id": "review-72b39a38", "source_case_id": "case-04-wall-treatment"},
+    {"review_id": "review-801f0be3", "source_case_id": "case-07-thermo"},
+    {"review_id": "review-8aa9cb13", "source_case_id": "case-12-cascade"},
+    {"review_id": "review-acd7ef4c", "source_case_id": "case-01-courant"},
+    {"review_id": "review-ae128909", "source_case_id": "case-02-mesh"},
+    {"review_id": "review-b4d47f76", "source_case_id": "case-11-pressure-reference"},
+    {"review_id": "review-cdc1d1eb", "source_case_id": "case-03-boundaries"},
+    {"review_id": "review-e8a05a92", "source_case_id": "case-05-linear-solver"},
+    {"review_id": "review-eac0a65c", "source_case_id": "case-06-relaxation"},
+    {"review_id": "review-ec5b017b", "source_case_id": "case-08-unsteady"}
+  ]
+}

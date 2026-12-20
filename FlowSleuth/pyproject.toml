@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flowsleuth"
+version = "0.1.0"
+description = "Evidence-bound agentic diagnostics for CFD solver runs"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "Sanjana Kamboj"}]
+dependencies = []
+
+[project.scripts]
+flowsleuth = "flowsleuth.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+

@@ -1,0 +1,18 @@
+8 jobs, 2 at a time
+22:29 start --n-data 10 --noise 0 --seed 0
+22:29 start --n-data 10 --noise 0 --seed 1
+22:50 done  --n-data 10 --noise 0 --seed 1 (exit 0)
+22:50 done  --n-data 10 --noise 0 --seed 0 (exit 0)
+22:50 start --n-data 25 --noise 0 --seed 0
+22:50 start --n-data 25 --noise 0 --seed 1
+23:06 done  --n-data 25 --noise 0 --seed 1 (exit 0)
+23:06 done  --n-data 25 --noise 0 --seed 0 (exit 0)
+23:06 start --n-data 50 --noise 0 --seed 1
+23:06 start --n-data 50 --noise 0 --seed 0
+23:24 done  --n-data 50 --noise 0 --seed 0 (exit 0)
+23:24 done  --n-data 50 --noise 0 --seed 1 (exit 0)
+23:24 start --n-data 4000 --noise 0.05 --seed 0
+23:24 start --n-data 100 --noise 0.05 --seed 0
+23:48 done  --n-data 100 --noise 0.05 --seed 0 (exit 0)
+23:48 done  --n-data 4000 --noise 0.05 --seed 0 (exit 0)
+sweep finished Sat Dec 19 23:48:18 IST 2026

@@ -1,0 +1,2 @@
+application simpleFoam;
+endTime 5000;

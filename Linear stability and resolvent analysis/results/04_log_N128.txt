@@ -1,0 +1,91 @@
+{'x': np.float64(1.25), 'Lam': np.float64(-1.4234), 'b': np.float64(0.536), 'Uc': np.float64(-0.1789), 'Uinf': np.float64(1.0238), 'temporal_max_omega_i': np.float64(0.4056), 'alpha_at_max': np.float64(1.5), 'omega_r_at_max': np.float64(1.0112), 'alpha0': [np.float64(1.5573887920239018), np.float64(-0.7892770189913866)], 'omega0': [np.float64(1.0276632353300752), np.float64(0.2190134248865168)], 'St0': np.float64(0.1636), 'is_pinch': True}
+{'x': np.float64(1.375), 'Lam': np.float64(-1.3819), 'b': np.float64(0.524), 'Uc': np.float64(-0.1642), 'Uinf': np.float64(1.024), 'temporal_max_omega_i': np.float64(0.3901), 'alpha_at_max': np.float64(1.5), 'omega_r_at_max': np.float64(1.0094), 'alpha0': [np.float64(1.5801591957529875), np.float64(-0.7949139602152507)], 'omega0': [np.float64(1.0248069961442527), np.float64(0.20888579490574266)], 'St0': np.float64(0.1631), 'is_pinch': True}
+{'x': np.float64(1.5), 'Lam': np.float64(-1.3056), 'b': np.float64(0.52), 'Uc': np.float64(-0.1358), 'Uinf': np.float64(1.0243), 'temporal_max_omega_i': np.float64(0.3718), 'alpha_at_max': np.float64(1.5), 'omega_r_at_max': np.float64(1.0127), 'alpha0': [np.float64(1.5972508132325651), np.float64(-0.8319135716076531)], 'omega0': [np.float64(1.0285188558838354), np.float64(0.18559333434529082)], 'St0': np.float64(0.1637), 'is_pinch': True}
+{'x': np.float64(1.625), 'Lam': np.float64(-1.2048), 'b': np.float64(0.524), 'Uc': np.float64(-0.0952), 'Uinf': np.float64(1.0245), 'temporal_max_omega_i': np.float64(0.35), 'alpha_at_max': np.float64(1.4), 'omega_r_at_max': np.float64(0.9742), 'alpha0': [np.float64(1.599875741188331), np.float64(-0.9020326572883479)], 'omega0': [np.float64(1.0348555042178642), np.float64(0.14757697899692357)], 'St0': np.float64(0.1647), 'is_pinch': True}
+{'x': np.float64(1.75), 'Lam': np.float64(-1.0976), 'b': np.float64(0.528), 'Uc': np.float64(-0.0477), 'Uinf': np.float64(1.0248), 'temporal_max_omega_i': np.float64(0.3264), 'alpha_at_max': np.float64(1.4), 'omega_r_at_max': np.float64(0.9843), 'alpha0': [np.float64(1.5886589002866953), np.float64(-0.9996785125526013)], 'omega0': [np.float64(1.0425073204808852), np.float64(0.0983929953633181)], 'St0': np.float64(0.1659), 'is_pinch': True}
+{'x': np.float64(1.875), 'Lam': np.float64(-0.9902), 'b': np.float64(0.536), 'Uc': np.float64(0.005), 'Uinf': np.float64(1.0249), 'temporal_max_omega_i': np.float64(0.3005), 'alpha_at_max': np.float64(1.4), 'omega_r_at_max': np.float64(0.9966), 'alpha0': [np.float64(1.5499945472421186), np.float64(-1.1277403198033216)], 'omega0': [np.float64(1.0479564286565317), np.float64(0.036988821553675715)], 'St0': np.float64(0.1668), 'is_pinch': True}
+{'x': np.float64(2.0), 'Lam': np.float64(-0.887), 'b': np.float64(0.548), 'Uc': np.float64(0.0614), 'Uinf': np.float64(1.025), 'temporal_max_omega_i': np.float64(0.2737), 'alpha_at_max': np.float64(1.4), 'omega_r_at_max': np.float64(1.0107), 'alpha0': [np.float64(1.4692286724887165), np.float64(-1.2811268390683088)], 'omega0': [np.float64(1.0492357599708544), np.float64(-0.035113293324256944)], 'St0': np.float64(0.167), 'is_pinch': True}
+{'x': np.float64(2.25), 'Lam': np.float64(-0.708), 'b': np.float64(0.58), 'Uc': np.float64(0.1753), 'Uinf': np.float64(1.0252), 'temporal_max_omega_i': np.float64(0.2232), 'alpha_at_max': np.float64(1.3), 'omega_r_at_max': np.float64(0.9851), 'alpha0': [np.float64(1.1240229752163198), np.float64(-1.5420237346946561)], 'omega0': [np.float64(1.0233336227036134), np.float64(-0.2025296339785133)], 'St0': np.float64(0.1629), 'is_pinch': True}
+{'x': np.float64(2.5), 'Lam': np.float64(-0.5703), 'b': np.float64(0.624), 'Uc': np.float64(0.2806), 'Uinf': np.float64(1.0254), 'temporal_max_omega_i': np.float64(0.1796), 'alpha_at_max': np.float64(1.2), 'omega_r_at_max': np.float64(0.9496), 'alpha0': [np.float64(0.7275139433217186), np.float64(-1.575821278191416)], 'omega0': [np.float64(0.9486189107341318), np.float64(-0.36388540992711066)], 'St0': np.float64(0.151), 'is_pinch': True}
+{'x': np.float64(3.0), 'Lam': np.float64(-0.3899), 'b': np.float64(0.716), 'Uc': np.float64(0.4502), 'Uinf': np.float64(1.0255), 'temporal_max_omega_i': np.float64(0.1167), 'alpha_at_max': np.float64(1.1), 'omega_r_at_max': np.float64(0.9197), 'alpha0': [np.float64(0.34358202532732157), np.float64(-1.3820139373503173)], 'omega0': [np.float64(0.7440910122686494), np.float64(-0.5733472994628745)], 'St0': np.float64(0.1184), 'is_pinch': False}
+{'x': np.float64(4.0), 'Lam': np.float64(-0.2294), 'b': np.float64(0.896), 'Uc': np.float64(0.6427), 'Uinf': np.float64(1.0252), 'temporal_max_omega_i': np.float64(0.0574), 'alpha_at_max': np.float64(0.8), 'omega_r_at_max': np.float64(0.724), 'alpha0': [np.float64(0.19948138949303076), np.float64(-1.3501254432637466)], 'omega0': [np.float64(0.4678351696453259), np.float64(-0.7885381745201075)], 'St0': np.float64(0.0745), 'is_pinch': True}
+{'x': np.float64(1.125), 'Lam': np.float64(-1.4287), 'b': np.float64(0.548), 'Uc': np.float64(-0.1807), 'Uinf': np.float64(1.0235), 'temporal_max_omega_i': np.float64(0.418), 'alpha_at_max': np.float64(1.5), 'omega_r_at_max': np.float64(1.0166), 'alpha0': [np.float64(1.5308656822006264), np.float64(-0.8089300421988792)], 'omega0': [np.float64(1.0356334421638134), np.float64(0.21763201799336426)], 'St0': np.float64(0.1648), 'is_pinch': True}
+{'x': np.float64(1.0), 'Lam': np.float64(-1.3875), 'b': np.float64(0.564), 'Uc': np.float64(-0.1661), 'Uinf': np.float64(1.0233), 'temporal_max_omega_i': np.float64(0.4312), 'alpha_at_max': np.float64(1.6), 'omega_r_at_max': np.float64(1.0771), 'alpha0': [np.float64(1.500119052403823), np.float64(-0.8611809746888385)], 'omega0': [np.float64(1.0541940497778055), np.float64(0.20272297339556525)], 'St0': np.float64(0.1678), 'is_pinch': True}
+{'x': np.float64(0.875), 'Lam': np.float64(-1.3063), 'b': np.float64(0.584), 'Uc': np.float64(-0.1359), 'Uinf': np.float64(1.023), 'temporal_max_omega_i': np.float64(0.4461), 'alpha_at_max': np.float64(1.7), 'omega_r_at_max': np.float64(1.1443), 'alpha0': [np.float64(1.4665413696415754), np.float64(-0.9469421389968342)], 'omega0': [np.float64(1.08474176431566), np.float64(0.17596737122372869)], 'St0': np.float64(0.1726), 'is_pinch': True}
+{'x': np.float64(0.75), 'Lam': np.float64(-1.1962), 'b': np.float64(0.6), 'Uc': np.float64(-0.0914), 'Uinf': np.float64(1.0227), 'temporal_max_omega_i': np.float64(0.4665), 'alpha_at_max': np.float64(1.8), 'omega_r_at_max': np.float64(1.2157), 'alpha0': [np.float64(1.4355771420467787), np.float64(-1.0675757594544648)], 'omega0': [np.float64(1.1309701340060185), np.float64(0.14123017609182298)], 'St0': np.float64(0.18), 'is_pinch': True}
+{'x': np.float64(0.625), 'Lam': np.float64(-1.0746), 'b': np.float64(0.612), 'Uc': np.float64(-0.0368), 'Uinf': np.float64(1.0224), 'temporal_max_omega_i': np.float64(0.4945), 'alpha_at_max': np.float64(2.0), 'omega_r_at_max': np.float64(1.3411), 'alpha0': [np.float64(1.4121692319592989), np.float64(-1.2252619770983046)], 'omega0': [np.float64(1.1951008303847388), np.float64(0.10425728405765042)], 'St0': np.float64(0.1902), 'is_pinch': True}
+{
+ "bubble_closure_x": 1.8640322119916293,
+ "absolutely_unstable_stations": [
+  0.625,
+  0.75,
+  0.875,
+  1.0,
+  1.125,
+  1.25,
+  1.375,
+  1.5,
+  1.625,
+  1.75,
+  1.875
+ ],
+ "max_absolute_growth": {
+  "x": 1.25,
+  "omega0": [
+   1.0276632353300752,
+   0.2190134248865168
+  ],
+  "St0": 0.16355768373659116
+ },
+ "St0_range_absolutely_unstable": [
+  0.16310309915151475,
+  0.19020620464895996
+ ],
+ "x_ca": 1.9391257569495308,
+ "St0_at_x_ca": 0.16689189990460387,
+ "global_mode_estimate": {
+  "stations_used": [
+   0.625,
+   0.75,
+   0.875,
+   1.0,
+   1.125,
+   1.25,
+   1.375,
+   1.5,
+   1.625,
+   1.75,
+   1.875,
+   2.0,
+   2.25,
+   2.5
+  ],
+  "fits": [
+   {
+    "deg": 3,
+    "X_s": [
+     1.2107001780701059,
+     0.0657918217971204
+    ],
+    "omega_g": [
+     1.0292288647428325,
+     0.2184433894134768
+    ],
+    "St_g": 0.16380686139668155
+   },
+   {
+    "deg": 4,
+    "X_s": [
+     1.246268054650488,
+     0.04497218275287921
+    ],
+    "omega_g": [
+     1.0268856353300526,
+     0.21910759146409223
+    ],
+    "St_g": 0.1634339248528393
+   }
+  ]
+ }
+}
+done in 2297.3s

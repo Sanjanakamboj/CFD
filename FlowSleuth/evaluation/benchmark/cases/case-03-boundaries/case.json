@@ -1,0 +1,6 @@
+{
+  "case_id": "case-03-boundaries",
+  "title": "Outlet backflow and continuity growth",
+  "context": "A short diffuser places a fixed-value outlet too close to separated flow.",
+  "provenance": "Synthetic case created for the FlowSleuth benchmark; contains no private data."
+}

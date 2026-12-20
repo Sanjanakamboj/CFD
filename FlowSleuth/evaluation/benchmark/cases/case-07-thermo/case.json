@@ -1,0 +1,6 @@
+{
+  "case_id": "case-07-thermo",
+  "title": "Compressible case reaches a non-physical temperature",
+  "context": "A heated nozzle calculation fails during a sharp startup transient.",
+  "provenance": "Synthetic case created for the FlowSleuth benchmark; contains no private data."
+}

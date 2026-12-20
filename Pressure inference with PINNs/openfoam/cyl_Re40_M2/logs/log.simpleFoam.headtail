@@ -1,0 +1,101 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2512                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _87ed40d2-20251219 OPENFOAM=2512 version=2512
+Arch   : "LSB;label=32;scalar=64"
+Exec   : simpleFoam
+Date   : Dec 19 2026
+Time   : 11:35:12
+Host   : abb3aba1ba2f
+PID    : 486
+I/O    : uncollated
+Case   : /work
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+memory pool : not available
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Create mesh for time = 0
+
+
+SIMPLE: convergence criteria
+    field p	 tolerance 1e-07
+    field U	 tolerance 1e-08
+
+Reading field p
+
+Reading field U
+
+Reading/calculating face flux field phi
+
+Selecting incompressible transport model Newtonian
+Selecting turbulence model type laminar
+...
+    Cl(f):	-2.564914248e-09	-1.444293404e-09	-1.120620845e-09	0
+    Cl(r):	-1.304623297e-09	-1.444293406e-09	1.396701092e-10	0
+    CmPitch:	-6.301454758e-10	1.189771329e-18	-6.30145477e-10	0
+    CmRoll:	1.539013989e-21	4.696214813e-21	-3.157200824e-21	0
+    CmYaw:	7.133516527e-22	1.682520997e-21	-9.69169344e-22	0
+    Cs:	-9.8299881e-22	-2.820454924e-21	1.837456114e-21	0
+    Cs(f):	2.218522476e-22	2.722935344e-22	-5.044128678e-23	0
+    Cs(r):	-1.204851058e-21	-3.092748459e-21	1.887897401e-21	0
+
+Time = 1274
+
+smoothSolver:  Solving for Ux, Initial residual = 5.116551658e-09, Final residual = 3.377506016e-10, No Iterations 6
+smoothSolver:  Solving for Uy, Initial residual = 1.005174347e-08, Final residual = 9.327292373e-10, No Iterations 5
+GAMG:  Solving for p, Initial residual = 1.346123766e-09, Final residual = 6.511786194e-11, No Iterations 7
+time step continuity errors : sum local = 1.520063963e-12, global = -2.056790169e-13, cumulative = -1.629392558e-05
+ExecutionTime = 94.52 s  ClockTime = 95 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	1.565447417	1.026611461	0.5388359568	0
+    Cd(f):	0.7827237087	0.5133057304	0.2694179784	0
+    Cd(r):	0.7827237087	0.5133057304	0.2694179784	0
+    Cl:	-3.82762398e-09	-2.857169697e-09	-9.704542829e-10	0
+    Cl(f):	-2.537210178e-09	-1.428584848e-09	-1.10862533e-09	0
+    Cl(r):	-1.290413802e-09	-1.428584849e-09	1.381710475e-10	0
+    CmPitch:	-6.233981882e-10	7.686645723e-19	-6.23398189e-10	0
+    CmRoll:	1.539013975e-21	4.69621479e-21	-3.157200815e-21	0
+    CmYaw:	7.133516521e-22	1.682520995e-21	-9.691693431e-22	0
+    Cs:	-9.829988083e-22	-2.820454912e-21	1.837456103e-21	0
+    Cs(f):	2.21852248e-22	2.722935395e-22	-5.044129146e-23	0
+    Cs(r):	-1.204851056e-21	-3.092748451e-21	1.887897395e-21	0
+
+Time = 1275
+
+smoothSolver:  Solving for Ux, Initial residual = 5.061629075e-09, Final residual = 3.341281179e-10, No Iterations 6
+smoothSolver:  Solving for Uy, Initial residual = 9.945383463e-09, Final residual = 9.228096207e-10, No Iterations 5
+GAMG:  Solving for p, Initial residual = 1.33168206e-09, Final residual = 6.2695442e-11, No Iterations 7
+time step continuity errors : sum local = 1.463507959e-12, global = -1.907282172e-13, cumulative = -1.629392577e-05
+ExecutionTime = 94.6 s  ClockTime = 95 s
+
+
+SIMPLE solution converged in 1275 iterations
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	1.565447411	1.026611461	0.5388359506	0
+    Cd(f):	0.7827237057	0.5133057304	0.2694179753	0
+    Cd(r):	0.7827237057	0.5133057304	0.2694179753	0
+    Cl:	-3.787106806e-09	-2.827039436e-09	-9.600673702e-10	0
+    Cl(f):	-2.510276787e-09	-1.413519716e-09	-1.096757071e-09	0
+    Cl(r):	-1.276830019e-09	-1.413519719e-09	1.366897004e-10	0
+    CmPitch:	-6.167233839e-10	1.524422662e-18	-6.167233855e-10	0
+    CmRoll:	1.539013962e-21	4.696214768e-21	-3.157200806e-21	0
+    CmYaw:	7.133516516e-22	1.682520994e-21	-9.691693423e-22	0
+    Cs:	-9.829988066e-22	-2.820454899e-21	1.837456092e-21	0
+    Cs(f):	2.218522483e-22	2.722935444e-22	-5.044129611e-23	0
+    Cs(r):	-1.204851055e-21	-3.092748443e-21	1.887897388e-21	0
+
+End
+

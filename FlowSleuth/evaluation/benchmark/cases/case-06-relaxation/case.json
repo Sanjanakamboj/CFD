@@ -1,0 +1,6 @@
+{
+  "case_id": "case-06-relaxation",
+  "title": "Steady residuals oscillate after an aggressive control change",
+  "context": "Relaxation factors were increased to accelerate an otherwise stable run.",
+  "provenance": "Synthetic case created for the FlowSleuth benchmark; contains no private data."
+}

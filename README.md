@@ -1,6 +1,6 @@
 # Computational fluid dynamics
 
-This repository brings together five CFD studies using OpenFOAM, ANSYS Fluent and Python. Three follow the wake behind a circular cylinder, from the onset of vortex shedding to turbulence modelling. The other two examine lift and separation on an airfoil and expansion through a hypersonic nozzle.
+These studies use OpenFOAM, ANSYS Fluent and Python to examine cylinder wakes, airfoil separation and nozzle expansion. The wake studies connect direct simulation with stability analysis and pressure inference from sparse measurements. FlowSleuth uses solver logs to investigate failed runs.
 
 ## Project directory
 
@@ -11,6 +11,9 @@ This repository brings together five CFD studies using OpenFOAM, ANSYS Fluent an
 | [Cylinder wake URANS-LES](Cylinder%20wake%20URANS-LES/) | Two turbulence models compared with published benchmarks | [Comparison table](Cylinder%20wake%20URANS-LES/results/comparison_table.md) |
 | [Flow around Airfoil](Flow%20around%20Airfoil/) | Attached and separated flow over a NACA 0012 airfoil | [Airfoil report](Flow%20around%20Airfoil/reports/report.pdf) |
 | [Hypersonic nozzle Mach 6](Hypersonic%20nozzle%20Mach%206/) | Exit flow and thrust for two nozzle contours | [Nozzle report](Hypersonic%20nozzle%20Mach%206/report/report.pdf) |
+| [Pressure inference with PINNs](Pressure%20inference%20with%20PINNs/) | Pressure reconstruction from sparse velocity samples | [Error summary](Pressure%20inference%20with%20PINNs/results/summary.md) |
+| [Linear stability and resolvent analysis](Linear%20stability%20and%20resolvent%20analysis/) | Growth and amplification of wake disturbances | [Wake results](Linear%20stability%20and%20resolvent%20analysis/results/cylinder_mean_flow.json) |
+| [FlowSleuth](FlowSleuth/) | Diagnosis of failed solver runs | [Example report](FlowSleuth/evaluation/results/case-12-report.md) |
 | [cfd_common](cfd_common/) | Shared Python utilities for OpenFOAM | [Utility guide](#shared-utilities) |
 
 ## Studies
@@ -75,6 +78,36 @@ Six inviscid ANSYS Fluent runs compare a nozzle designed by the method of charac
 
 [Design code](Hypersonic%20nozzle%20Mach%206/nozzle/) · [Exit profiles](Hypersonic%20nozzle%20Mach%206/figures/exit.png) · [Grid convergence](Hypersonic%20nozzle%20Mach%206/results/gci.json)
 
+### Pressure from sparse velocity data
+
+Can we recover pressure without measuring it? A physics-informed neural network uses 1,000 noise-free velocity samples and the governing equations for steady cylinder flow at Re = 40. Compared with OpenFOAM, the inferred pressure field has a relative L₂ error of **0.54%** after removing the mean pressure. With only 25 samples, one of two training runs failed.
+
+<p align="center">
+  <a href="Pressure%20inference%20with%20PINNs/figures/cylinder_fields.png"><img src="Pressure%20inference%20with%20PINNs/figures/cylinder_fields.png" width="680" alt="Neural network and OpenFOAM predictions of velocity and pressure in the cylinder wake, with their differences."></a>
+  <br>
+  <em>The network learned from velocity samples alone. Pressure provides an independent check.</em>
+</p>
+
+[Reference cases](Pressure%20inference%20with%20PINNs/openfoam/) · [Noise sensitivity](Pressure%20inference%20with%20PINNs/figures/cylinder_sensitivity.png) · [Reproduction guide](Pressure%20inference%20with%20PINNs/README.md)
+
+### Stability of the cylinder wake
+
+The analysis follows the time-averaged wake of a cylinder at Re = 100. The local model places the end of the absolutely unstable region **1.94 diameters** behind the cylinder centre. Two fits give a shedding frequency about 4% below the value measured in the same simulation.
+
+<p align="center">
+  <a href="Linear%20stability%20and%20resolvent%20analysis/figures/fig09_cylinder_mean_flow.png"><img src="Linear%20stability%20and%20resolvent%20analysis/figures/fig09_cylinder_mean_flow.png" width="680" alt="Local stability results at successive stations along the mean cylinder wake."></a>
+  <br>
+  <em>The mean recirculation region ends at 1.86 diameters, just before the change in stability.</em>
+</p>
+
+[Analysis code](Linear%20stability%20and%20resolvent%20analysis/lsr/) · [Benchmark tests](Linear%20stability%20and%20resolvent%20analysis/tests/test_benchmarks.py) · [Amplification](Linear%20stability%20and%20resolvent%20analysis/figures/fig06_resolvent_gain.png)
+
+### Diagnosing solver failures
+
+FlowSleuth traces solver symptoms back to specific lines in the case settings and logs. On **12 synthetic cases**, it identified all 12 labelled initiating causes. The keyword baseline found eight. The comparison measures performance on this fixed benchmark.
+
+[Demo instructions](FlowSleuth/docs/reproduction.md) · [Scoring method](FlowSleuth/docs/evaluation.md) · [Sample diagnosis](FlowSleuth/evaluation/results/case-12-report.md)
+
 ## Shared utilities
 
 The [cfd_common](cfd_common/) folder contains Python helpers used by the OpenFOAM projects.
@@ -89,3 +122,5 @@ The [cfd_common](cfd_common/) folder contains Python helpers used by the OpenFOA
 ## Running the studies
 
 Start in the project folder you want to explore. Each project has its own settings and dependencies. The [cylinder](Flow%20past%20cylinder/main.py) and [airfoil](Flow%20around%20Airfoil/main.py) workflows have Python entry points. The wake studies include scripts for [POD and SPOD](Cylinder%20wake%20POD-SPOD/run_all.sh) and [URANS and LES](Cylinder%20wake%20URANS-LES/reproduce.sh). The [nozzle instructions](Hypersonic%20nozzle%20Mach%206/README.md#reproduction) cover both rebuilding the figures from saved results and rerunning the Fluent cases.
+
+For the [pressure study](Pressure%20inference%20with%20PINNs/README.md), start with the saved reference fields. The [stability examples](Linear%20stability%20and%20resolvent%20analysis/README.md) run with NumPy and SciPy. Repeating the final cylinder calculation requires a separate mean-flow file. The [FlowSleuth demo](FlowSleuth/docs/reproduction.md) includes its own synthetic cases.

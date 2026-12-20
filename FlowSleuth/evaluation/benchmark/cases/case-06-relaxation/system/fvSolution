@@ -1,0 +1,5 @@
+relaxationFactors
+{
+    fields { p 0.91; }
+    equations { U 0.95; }
+}

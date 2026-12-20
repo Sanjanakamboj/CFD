@@ -1,0 +1,20 @@
+{
+  "case": "burgers_forward",
+  "seed": 2,
+  "nu": 0.003183098861837907,
+  "n_u": 100,
+  "n_f": 10000,
+  "net": "8x20 tanh",
+  "n_params": 3021,
+  "adam_iters": 1000,
+  "lbfgs_iters": 7694,
+  "device": "cpu",
+  "dtype": "float64",
+  "train_seconds": 4294.6,
+  "final_mse_u": 6.341702385914549e-08,
+  "final_mse_f": 1.3877608664078326e-06,
+  "rel_l2_u": 0.0004246716319807728,
+  "max_abs_err": 0.003667867291024085,
+  "eval_grid": "256 x 100 (x in [-1,1], t = 0..0.99)",
+  "reference": "Cole-Hopf quadrature (cross-checked against a Fourier spectral solver)"
+}

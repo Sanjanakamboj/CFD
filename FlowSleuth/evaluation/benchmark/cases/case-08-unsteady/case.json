@@ -1,0 +1,6 @@
+{
+  "case_id": "case-08-unsteady",
+  "title": "Steady solver cannot settle a bluff-body wake",
+  "context": "The mean drag is needed, but the physical wake contains periodic shedding.",
+  "provenance": "Synthetic case created for the FlowSleuth benchmark; contains no private data."
+}

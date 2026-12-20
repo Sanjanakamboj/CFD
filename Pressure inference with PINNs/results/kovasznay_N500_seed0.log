@@ -1,0 +1,20 @@
+{
+  "case": "kovasznay_hidden_pressure",
+  "re": 40.0,
+  "n_data": 500,
+  "noise_frac": 0.0,
+  "seed": 0,
+  "n_colloc": 8000,
+  "net": "5x50 tanh",
+  "n_params": 10503,
+  "adam_iters": 10000,
+  "lbfgs_iters": 2992,
+  "device": "cpu",
+  "train_seconds": 13694.9,
+  "final_loss_data": 1.0168016615352826e-06,
+  "final_loss_pde": 1.7672110743660596e-06,
+  "rel_l2_u": 0.0011987641959680837,
+  "rel_l2_v": 0.005385850100236077,
+  "rel_l2_p": 0.0029452967650673936,
+  "eval_grid": "151 x 201 uniform grid on [-0.5, 1] x [-0.5, 1.5]"
+}

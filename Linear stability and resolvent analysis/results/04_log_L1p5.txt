@@ -1,0 +1,71 @@
+{'x': np.float64(1.25), 'Lam': np.float64(-1.4234), 'b': np.float64(0.536), 'Uc': np.float64(-0.1789), 'Uinf': np.float64(1.0238), 'temporal_max_omega_i': np.float64(0.4058), 'alpha_at_max': np.float64(1.5), 'omega_r_at_max': np.float64(1.0117), 'alpha0': [np.float64(1.556878102688844), np.float64(-0.7892879888002036)], 'omega0': [np.float64(1.027977547737378), np.float64(0.2190395004815205)], 'St0': np.float64(0.1636), 'is_pinch': True}
+{'x': np.float64(1.5), 'Lam': np.float64(-1.3056), 'b': np.float64(0.52), 'Uc': np.float64(-0.1358), 'Uinf': np.float64(1.0243), 'temporal_max_omega_i': np.float64(0.3717), 'alpha_at_max': np.float64(1.5), 'omega_r_at_max': np.float64(1.0128), 'alpha0': [np.float64(1.5971014265857972), np.float64(-0.8318315274616485)], 'omega0': [np.float64(1.0285236516418264), np.float64(0.1855588903460769)], 'St0': np.float64(0.1637), 'is_pinch': True}
+{'x': np.float64(1.75), 'Lam': np.float64(-1.0976), 'b': np.float64(0.528), 'Uc': np.float64(-0.0477), 'Uinf': np.float64(1.0248), 'temporal_max_omega_i': np.float64(0.3264), 'alpha_at_max': np.float64(1.4), 'omega_r_at_max': np.float64(0.9845), 'alpha0': [np.float64(1.5884500650833513), np.float64(-0.9996508889443777)], 'omega0': [np.float64(1.0425662233663613), np.float64(0.09838521081790536)], 'St0': np.float64(0.1659), 'is_pinch': True}
+{'x': np.float64(2.0), 'Lam': np.float64(-0.887), 'b': np.float64(0.548), 'Uc': np.float64(0.0614), 'Uinf': np.float64(1.025), 'temporal_max_omega_i': np.float64(0.2737), 'alpha_at_max': np.float64(1.4), 'omega_r_at_max': np.float64(1.0108), 'alpha0': [np.float64(1.4692372335084916), np.float64(-1.2811196685907749)], 'omega0': [np.float64(1.04923235530266), np.float64(-0.035109936396357726)], 'St0': np.float64(0.167), 'is_pinch': True}
+{'x': np.float64(2.25), 'Lam': np.float64(-0.708), 'b': np.float64(0.58), 'Uc': np.float64(0.1753), 'Uinf': np.float64(1.0252), 'temporal_max_omega_i': np.float64(0.2233), 'alpha_at_max': np.float64(1.3), 'omega_r_at_max': np.float64(0.985), 'alpha0': [np.float64(1.1241128779675693), np.float64(-1.5420775296797113)], 'omega0': [np.float64(1.0233437016116786), np.float64(-0.20252795910340013)], 'St0': np.float64(0.1629), 'is_pinch': True}
+{'x': np.float64(2.5), 'Lam': np.float64(-0.5703), 'b': np.float64(0.624), 'Uc': np.float64(0.2806), 'Uinf': np.float64(1.0254), 'temporal_max_omega_i': np.float64(0.1796), 'alpha_at_max': np.float64(1.2), 'omega_r_at_max': np.float64(0.9496), 'alpha0': [np.float64(0.7275180796911316), np.float64(-1.5757738535406782)], 'omega0': [np.float64(0.9486336447854558), np.float64(-0.3638581215574916)], 'St0': np.float64(0.151), 'is_pinch': True}
+{'x': np.float64(1.0), 'Lam': np.float64(-1.3875), 'b': np.float64(0.564), 'Uc': np.float64(-0.1661), 'Uinf': np.float64(1.0233), 'temporal_max_omega_i': np.float64(0.4314), 'alpha_at_max': np.float64(1.6), 'omega_r_at_max': np.float64(1.0767), 'alpha0': [np.float64(1.5006427929884392), np.float64(-0.861324699509275)], 'omega0': [np.float64(1.0542023653148007), np.float64(0.20300122233290138)], 'St0': np.float64(0.1678), 'is_pinch': True}
+{'x': np.float64(0.75), 'Lam': np.float64(-1.1962), 'b': np.float64(0.6), 'Uc': np.float64(-0.0914), 'Uinf': np.float64(1.0227), 'temporal_max_omega_i': np.float64(0.4663), 'alpha_at_max': np.float64(1.8), 'omega_r_at_max': np.float64(1.2156), 'alpha0': [np.float64(1.4355860943409822), np.float64(-1.0676219486611813)], 'omega0': [np.float64(1.1308119065898221), np.float64(0.1411008579936275)], 'St0': np.float64(0.18), 'is_pinch': True}
+{
+ "bubble_closure_x": 1.8640322119916293,
+ "absolutely_unstable_stations": [
+  0.75,
+  1.0,
+  1.25,
+  1.5,
+  1.75
+ ],
+ "max_absolute_growth": {
+  "x": 1.25,
+  "omega0": [
+   1.027977547737378,
+   0.2190395004815205
+  ],
+  "St0": 0.16360770810988853
+ },
+ "St0_range_absolutely_unstable": [
+  0.16360770810988853,
+  0.1799743046409408
+ ],
+ "x_ca": 1.9342486653466036,
+ "St0_at_x_ca": 0.16671148085010185,
+ "global_mode_estimate": {
+  "stations_used": [
+   0.75,
+   1.0,
+   1.25,
+   1.5,
+   1.75,
+   2.0,
+   2.25,
+   2.5
+  ],
+  "fits": [
+   {
+    "deg": 3,
+    "X_s": [
+     1.209552788893983,
+     0.059720232831080654
+    ],
+    "omega_g": [
+     1.0294145364438094,
+     0.2226940708305195
+    ],
+    "St_g": 0.16383641196568433
+   },
+   {
+    "deg": 4,
+    "X_s": [
+     1.2468896662387563,
+     0.045522022279203
+    ],
+    "omega_g": [
+     1.0275397988058357,
+     0.21940151711629863
+    ],
+    "St_g": 0.16353803820360036
+   }
+  ]
+ }
+}
+done in 558.7s

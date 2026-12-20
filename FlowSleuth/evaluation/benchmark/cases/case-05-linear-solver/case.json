@@ -1,0 +1,6 @@
+{
+  "case_id": "case-05-linear-solver",
+  "title": "Velocity equation stalls despite a valid mesh",
+  "context": "The case starts cleanly but the chosen linear-solver settings do not reduce residuals.",
+  "provenance": "Synthetic case created for the FlowSleuth benchmark; contains no private data."
+}

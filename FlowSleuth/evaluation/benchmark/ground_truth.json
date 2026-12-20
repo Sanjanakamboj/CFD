@@ -1,0 +1,143 @@
+[
+  {
+    "case_id": "case-01-courant",
+    "root_cause": "courant_instability",
+    "required_evidence": [
+      "solver.log:L2"
+    ],
+    "required_actions": [
+      "reduce_time_step",
+      "enable_adjustable_time_step"
+    ]
+  },
+  {
+    "case_id": "case-02-mesh",
+    "root_cause": "mesh_non_orthogonality",
+    "required_evidence": [
+      "mesh-check.log:L2",
+      "mesh-check.log:L3"
+    ],
+    "required_actions": [
+      "repair_mesh",
+      "rerun_mesh_checks"
+    ]
+  },
+  {
+    "case_id": "case-03-boundaries",
+    "root_cause": "boundary_condition_inconsistency",
+    "required_evidence": [
+      "solver.log:L3",
+      "solver.log:L4"
+    ],
+    "required_actions": [
+      "audit_boundary_conditions",
+      "correct_pressure_velocity_pairing"
+    ]
+  },
+  {
+    "case_id": "case-04-wall-treatment",
+    "root_cause": "turbulence_wall_treatment_mismatch",
+    "required_evidence": [
+      "0/nut:L1",
+      "post/yplus.log:L1"
+    ],
+    "required_actions": [
+      "match_wall_functions",
+      "check_y_plus"
+    ]
+  },
+  {
+    "case_id": "case-05-linear-solver",
+    "root_cause": "linear_solver_stagnation",
+    "required_evidence": [
+      "system/fvSolution:L3",
+      "solver.log:L5"
+    ],
+    "required_actions": [
+      "adjust_solver_tolerances",
+      "change_preconditioner"
+    ]
+  },
+  {
+    "case_id": "case-06-relaxation",
+    "root_cause": "under_relaxation_instability",
+    "required_evidence": [
+      "system/fvSolution:L4",
+      "solver.log:L2"
+    ],
+    "required_actions": [
+      "lower_relaxation_factors",
+      "monitor_residual_trends"
+    ]
+  },
+  {
+    "case_id": "case-07-thermo",
+    "root_cause": "invalid_thermophysical_state",
+    "required_evidence": [
+      "solver.log:L3"
+    ],
+    "required_actions": [
+      "validate_material_properties",
+      "bound_temperature_pressure"
+    ]
+  },
+  {
+    "case_id": "case-08-unsteady",
+    "root_cause": "steady_transient_mismatch",
+    "required_evidence": [
+      "system/controlDict:L1",
+      "post/forces.log:L1"
+    ],
+    "required_actions": [
+      "switch_to_transient_solver",
+      "estimate_physical_time_scale"
+    ]
+  },
+  {
+    "case_id": "case-09-initialization",
+    "root_cause": "initialization_inconsistency",
+    "required_evidence": [
+      "solver.log:L1",
+      "solver.log:L2"
+    ],
+    "required_actions": [
+      "reinitialize_fields",
+      "validate_dimensions"
+    ]
+  },
+  {
+    "case_id": "case-10-mass-balance",
+    "root_cause": "mass_imbalance",
+    "required_evidence": [
+      "solver.log:L1"
+    ],
+    "required_actions": [
+      "check_mass_balance",
+      "audit_open_boundaries"
+    ]
+  },
+  {
+    "case_id": "case-11-pressure-reference",
+    "root_cause": "reference_pressure_missing",
+    "required_evidence": [
+      "solver.log:L1",
+      "solver.log:L2"
+    ],
+    "required_actions": [
+      "set_pressure_reference",
+      "check_closed_domain_constraints"
+    ]
+  },
+  {
+    "case_id": "case-12-cascade",
+    "root_cause": "numerical_scheme_overshoot",
+    "required_evidence": [
+      "system/fvSchemes:L3",
+      "solver.log:L5"
+    ],
+    "required_actions": [
+      "use_bounded_scheme",
+      "inspect_gradient_quality"
+    ]
+  }
+]
