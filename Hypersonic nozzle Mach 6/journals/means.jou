@@ -1,0 +1,42 @@
+/file/read-case-data moc24.cas.h5 yes
+/solve/iterate 1
+/report/surface-integrals/mass-weighted-avg outlet () mach-number no
+/report/fluxes/mass-flow no inlet outlet () no
+/report/surface-integrals/mass-weighted-avg outlet () axial-velocity no
+/report/surface-integrals/area-weighted-avg outlet () pressure no
+/report/surface-integrals/mass-weighted-avg outlet () total-pressure no
+/file/read-case-data moc48.cas.h5 yes
+/solve/iterate 1
+/report/surface-integrals/mass-weighted-avg outlet () mach-number no
+/report/fluxes/mass-flow no inlet outlet () no
+/report/surface-integrals/mass-weighted-avg outlet () axial-velocity no
+/report/surface-integrals/area-weighted-avg outlet () pressure no
+/report/surface-integrals/mass-weighted-avg outlet () total-pressure no
+/file/read-case-data moc96.cas.h5 yes
+/solve/iterate 1
+/report/surface-integrals/mass-weighted-avg outlet () mach-number no
+/report/fluxes/mass-flow no inlet outlet () no
+/report/surface-integrals/mass-weighted-avg outlet () axial-velocity no
+/report/surface-integrals/area-weighted-avg outlet () pressure no
+/report/surface-integrals/mass-weighted-avg outlet () total-pressure no
+/file/read-case-data cone24.cas.h5 yes
+/solve/iterate 1
+/report/surface-integrals/mass-weighted-avg outlet () mach-number no
+/report/fluxes/mass-flow no inlet outlet () no
+/report/surface-integrals/mass-weighted-avg outlet () axial-velocity no
+/report/surface-integrals/area-weighted-avg outlet () pressure no
+/report/surface-integrals/mass-weighted-avg outlet () total-pressure no
+/file/read-case-data cone48.cas.h5 yes
+/solve/iterate 1
+/report/surface-integrals/mass-weighted-avg outlet () mach-number no
+/report/fluxes/mass-flow no inlet outlet () no
+/report/surface-integrals/mass-weighted-avg outlet () axial-velocity no
+/report/surface-integrals/area-weighted-avg outlet () pressure no
+/report/surface-integrals/mass-weighted-avg outlet () total-pressure no
+/file/read-case-data cone96.cas.h5 yes
+/solve/iterate 1
+/report/surface-integrals/mass-weighted-avg outlet () mach-number no
+/report/fluxes/mass-flow no inlet outlet () no
+/report/surface-integrals/mass-weighted-avg outlet () axial-velocity no
+/report/surface-integrals/area-weighted-avg outlet () pressure no
+/report/surface-integrals/mass-weighted-avg outlet () total-pressure no

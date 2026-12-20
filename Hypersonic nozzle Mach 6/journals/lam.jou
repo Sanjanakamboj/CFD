@@ -1,0 +1,57 @@
+/file/read-case lam.msh
+/define/models/axisymmetric yes
+/mesh/check
+/mesh/quality
+/define/models/solver/density-based-implicit yes
+/define/models/viscous/laminar yes
+/define/models/energy yes
+/define/operating-conditions/operating-pressure 0
+/define/materials/change-create air air yes ideal-gas yes constant 1004.675 yes polynomial 8 -0.00116382767518 0.000115447122656 -3.12775254027e-08 -5.94425730771e-10 2.35859074826e-12 -4.35110671563e-15 4.05285825405e-18 -1.52817780747e-21 yes sutherland three-coefficient-method 1.716079266e-5 273.15 110.4 yes 28.9652068
+/define/boundary-conditions/set/pressure-inlet inlet () p0 no 100000 t0 no 600 quit
+/define/boundary-conditions/set/pressure-outlet outlet () gauge-pressure no 63.336 quit
+/define/boundary-conditions/set/wall nozzle () thermal-bc yes temperature temperature no 300 quit
+/solve/initialize/set-defaults/pressure 99710
+/solve/initialize/set-defaults/temperature 599.5
+/solve/initialize/set-defaults/x-velocity 31.63
+/solve/initialize/list-defaults
+/solve/initialize/initialize-flow
+/file/interpolate/read-data ok lam.ip
+/report/surface-integrals/area-weighted-avg outlet () mach-number no
+/solve/monitors/residual/convergence-criteria 1e-14 1e-14 1e-14 1e-14
+/solve/set/courant-number 1
+/solve/iterate 20
+/solve/set/courant-number 5
+/report/summary yes lam.txt
+/solve/iterate 1600
+/report/surface-integrals/mass-weighted-avg outlet () mach-number no
+/report/fluxes/mass-flow no inlet outlet () no
+/file/interpolate/write-data lam_a.ip no pressure x-velocity y-velocity temperature () no
+/file/export/ascii lam_a_exit.csv (outlet) yes pressure temperature axial-velocity radial-velocity density mach-number total-pressure q yes
+/solve/iterate 400
+/report/surface-integrals/mass-weighted-avg outlet () mach-number no
+/report/fluxes/mass-flow no inlet outlet () no
+/file/interpolate/write-data lam_b.ip no pressure x-velocity y-velocity temperature () no
+/file/export/ascii lam_b_exit.csv (outlet) yes pressure temperature axial-velocity radial-velocity density mach-number total-pressure q yes
+/solve/iterate 400
+/report/surface-integrals/mass-weighted-avg outlet () mach-number no
+/report/fluxes/mass-flow no inlet outlet () no
+/file/interpolate/write-data lam_c.ip no pressure x-velocity y-velocity temperature () no
+/file/export/ascii lam_c_exit.csv (outlet) yes pressure temperature axial-velocity radial-velocity density mach-number total-pressure q yes
+/file/write-case-data lam.cas.h5
+/solve/set/courant-number 0.5
+/solve/iterate 550
+/report/surface-integrals/mass-weighted-avg outlet () mach-number no
+/report/fluxes/mass-flow no inlet outlet () no
+/file/interpolate/write-data lam_d.ip no pressure x-velocity y-velocity temperature () no
+/file/export/ascii lam_d_exit.csv (outlet) yes pressure temperature axial-velocity radial-velocity density mach-number total-pressure q yes
+/solve/iterate 250
+/report/surface-integrals/mass-weighted-avg outlet () mach-number no
+/report/fluxes/mass-flow no inlet outlet () no
+/file/interpolate/write-data lam_e.ip no pressure x-velocity y-velocity temperature () no
+/file/export/ascii lam_e_exit.csv (outlet) yes pressure temperature axial-velocity radial-velocity density mach-number total-pressure q yes
+/solve/iterate 250
+/report/surface-integrals/mass-weighted-avg outlet () mach-number no
+/report/fluxes/mass-flow no inlet outlet () no
+/file/interpolate/write-data lam_f.ip no pressure x-velocity y-velocity temperature () no
+/file/export/ascii lam_f_exit.csv (outlet) yes pressure temperature axial-velocity radial-velocity density mach-number total-pressure q yes
+/file/write-case-data lamStable.cas.h5

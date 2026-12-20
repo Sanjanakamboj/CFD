@@ -1,0 +1,116 @@
+\newcommand{\headline}{The contoured nozzle reduced the maximum core flow angle from 13.37 to 0.78 degrees. Its fine-grid vacuum thrust coefficient was 1.79\% higher. Its diverging section was 2.81 times as long.}
+
+\newcommand{\summarytable}{\tab{lrrrr}{Fine Euler grid & $L/\rt$ & $\Mo$ & Core $\max|\theta|$ & $\Cf$\\\midrule
+MOC & 66.84 & 6.0043 & $0.784^\circ$ & 1.72505\\
+Cone & 23.75 & 5.9759 & $13.369^\circ$ & 1.69475\\}
+}
+
+\newcommand{\reftable}{\tab{lr}{Mach 6 design quantity & Reference\\\midrule
+$A_e/A_*$ & 53.179784\\
+$r_e/\rt$ & 7.292447\\
+$p_e/p_0$ & $6.33\times10^{-4}$\\
+$T_e/T_0$ & 0.121951\\
+$\rho_e/\rho_0$ & $5.19\times10^{-3}$\\
+$\nu(6)$ in degrees & 84.955498\\
+Ideal mass flow at 1 MPa (kg/s) & 0.518341\\
+Uniform $\Cf$ & 1.731256\\
+Source-flow $\Cf$ for $15^\circ$ & 1.702334\\}
+}
+
+\newcommand{\designtext}{Trial arc departure angles of $12^\circ$, $15^\circ$ and $17^\circ$ gave diverging lengths of 66.838, 66.678 and 66.560 throat radii. We selected $12^\circ$ because it keeps the straight tangent shortest and retains more of the computed streamline. The wall then turns through a maximum inclination of $19.02^\circ$.}
+
+\newcommand{\designchecks}{\tab{lr}{Design check & Value\\\midrule
+Planar half-height ratios, 7 / 20 / 50 / 100 rays & 2.3641 / 2.3922 / 2.3997 / 2.4017\\
+Planar target & 2.403100\\
+Unadjusted exit area ratio, relative error & $5.75\times10^{-9}$\\
+Maximum wall shift, 900 to 1,800 intervals ($\rt$) & $9.05\times10^{-6}$\\
+Terminal ray, maximum Mach error & $2.10\times10^{-8}$\\
+Terminal ray, maximum angle in degrees & $1.08\times10^{-7}$\\}
+}
+
+\newcommand{\bctable}{\tab{lrr}{Parameter & Euler & Laminar\\\midrule
+Reservoir pressure (Pa) & 1,000,000 & 100,000\\
+Reservoir temperature (K) & 600 & 600\\
+Outlet reference (Pa) & 633.36 & 63.336\\
+Wall & Slip & No slip, 300 K\\}
+}
+
+\newcommand{\convtable}{\tab{lrrrrr}{Case & Iter. & Max. residual & $\epsilon_m$ (\%) & Max. range & Final $D_k$\\\midrule
+MOC C & 432 & $6.22\times10^{-13}$ & $1.98\times10^{-11}$ & $1.16\times10^{-7}$ & $3.12\times10^{-11}$\\
+MOC M & 902 & $2.19\times10^{-12}$ & $1.40\times10^{-10}$ & $1.94\times10^{-8}$ & $2.63\times10^{-11}$\\
+MOC F & 1752 & $7.27\times10^{-10}$ & $2.73\times10^{-9}$ & $6.68\times10^{-10}$ & $1.04\times10^{-10}$\\
+Cone C & 572 & $5.73\times10^{-14}$ & $1.29\times10^{-13}$ & $5.13\times10^{-11}$ & $1.30\times10^{-13}$\\
+Cone M & 1012 & $2.94\times10^{-13}$ & $4.23\times10^{-11}$ & $2.39\times10^{-11}$ & $9.89\times10^{-13}$\\
+Cone F & 1992 & $3.90\times10^{-11}$ & $2.17\times10^{-10}$ & $1.19\times10^{-11}$ & $5.79\times10^{-12}$\\
+Laminar & 3470 & $3.02\times10^{-2}$ & $2.13\times10^{-1}$ & $1.88\times10^{-4}$ & $2.42\times10^{-4}$\\}
+}
+
+\newcommand{\convtext}{The six Euler cases met the residual, stability, flux and supersonic-exit checks. The largest final Euler mass imbalance was $2.73\times10^{-9}$\%. The laminar outlet requires a separate assessment in Section~\ref{visc}.}
+
+\newcommand{\qualitytable}{\tab{lrrrrr}{Case & Cells & Min. orthog. & Max. aspect & Skew$^\dagger$ & Min. $u_x/a$\\\midrule
+MOC C & 2,880 & 0.8509 & 5.33 & 0.333 & 5.950\\
+MOC M & 11,520 & 0.8582 & 5.36 & 0.333 & 5.926\\
+MOC F & 46,080 & 0.8621 & 5.39 & 0.333 & 5.910\\
+Cone C & 2,880 & 0.8509 & 5.33 & 0.333 & 5.740\\
+Cone M & 11,520 & 0.8582 & 5.36 & 0.333 & 5.751\\
+Cone F & 46,080 & 0.8621 & 5.39 & 0.333 & 5.755\\
+Laminar & 23,040 & 0.4143 & 231.88 & 0.333 & 0.010\\}
+{\small $^\dagger$Maximum angular skew from the generated grid. Orthogonal quality and aspect ratio come from Fluent. C, M and F denote coarse, medium and fine.}}
+
+\newcommand{\gcitable}{\tab{lrrrrr}{Quantity & Fine & $\Delta_{1-2}$ & $p$ & Extrapolated & GCI (\%)\\\midrule
+MOC $C_d$ & 0.996379 & -0.00038152 & 1.89 & 0.996237 & 0.01776\\
+MOC $\Mo$ & 6.004282 & -0.0002258 & 2.07 & 6.004212 & 0.001464\\
+MOC $\Cf$ & 1.725051 & -0.00066767 & 1.89 & 1.724804 & 0.01792\\
+MOC $\max|\theta|$ (deg) & 0.783709 & +0.10818 & 0.47 & -- & order\\
+MOC $M_{\rm axis}$ & 6.014498 & -0.0016659 & 2.91 & 6.014244 & 0.005293\\
+Cone $C_d$ & 0.996387 & -0.00041986 & 1.73 & 0.996205 & 0.02278\\
+Cone $\Mo$ & 5.975941 & +0.0039698 & 1.06 & 5.979589 & 0.07631\\
+Cone $\Cf$ & 1.694754 & -0.00058459 & 1.85 & 1.694529 & 0.01661\\
+Cone $\max|\theta|$ (deg) & 14.917120 & +0.082548 & 1.06 & 14.993520 & 0.6402\\
+Cone $M_{\rm axis}$ & 5.976173 & +0.004307 & 1.05 & 5.980204 & 0.08431\\}
+}
+
+\newcommand{\gcitext}{Here \emph{osc.} denotes alternating differences and \emph{order} denotes an order outside the accepted range. Axis Mach uses the innermost exit face. The angle metric covers the entire exit.}
+
+\newcommand{\gridtext}{The fine-grid difference in $\Cf$ between designs is 0.03030. The corresponding changes from medium to fine are 0.00067 for the MOC wall and 0.00058 for the cone. Refinement also moves the innermost sample closer to the axis, so its trend contains a sampling effect.\par\textbf{Exit flux check.} On the cone, integrating the exported $\rho u_x$ gave 1.088\%, 0.529\% and 0.261\% more mass flow than the solver flux from coarse to fine. A reconstructed cell value need not reproduce a numerical face flux. We use the converged outlet flux times the Fluent mass-weighted axial velocity, plus $A_e$ times the Fluent area-mean pressure. We reloaded the saved data and advanced one iteration to refresh these face reports.}
+
+\newcommand{\flowtext}{The MOC nozzle turns the gas over a longer distance. Its exit axis Mach is 6.0145, compared with 5.9762 for the cone. Over the prescribed axis interval, the MOC solution differs from the design by 0.194 RMS and 0.800 at most. The largest departure is a dip near $x/\rt=39.0$, where the design already prescribes Mach 6. The terminal characteristic alone cannot establish uniformity downstream of the throat join.}
+
+\newcommand{\theorytext}{\tab{lrrr}{Maximum absolute error, mass mean & $M$ & $p/p_0$ & $T/T_0$\\\midrule
+MOC / upstream & 0.02591 & 0.01264 & 0.00393\\
+MOC / throat & 0.02739 & 0.01561 & 0.00812\\
+MOC / downstream & 0.03429 & 0.00672 & 0.00552\\
+Cone / upstream & 0.02592 & 0.01264 & 0.00393\\
+Cone / throat & 0.03710 & 0.01878 & 0.01099\\
+Cone / downstream & 0.03275 & 0.01122 & 0.00919\\}
+The throat region spans $|x|\le\rt$. Larger departures near the curved throat reflect radial gradients that the one-dimensional reference cannot represent.}
+
+\newcommand{\exittable}{\tab{lrr}{Fine-grid quantity & MOC & Cone\\\midrule
+Mass-weighted exit Mach & 6.00428 & 5.97594\\
+Core minimum Mach & 5.91095 & 5.93481\\
+Core maximum Mach & 6.05576 & 6.00991\\
+Largest core angle (deg) & 0.783709 & 13.3693\\
+Mass mean $p_e/p_0$ & 0.000631377 & 0.000647044\\
+Mass mean $T_e/T_0$ & 0.121815 & 0.122689\\
+Mass mean $p_{0,e}/p_0$ & 0.999914 & 1.00003\\
+$\Cf$ & 1.72505 & 1.69475\\
+Departure from respective estimate (\%) & -0.358402 & -0.445243\\}
+}
+
+\newcommand{\exittext}{The mean Mach differs from 6 by +0.071\% for the MOC wall and -0.401\% for the cone. The conical core spans 0.52 times the Mach interval of the contoured core. The MOC wall aligns the flow more closely with the axis, but its core Mach number varies more. The pressure contribution is retained in both thrust estimates. The small excess above unity in the conical total-pressure ratio decreases with refinement. We interpret it as numerical error.}
+
+\newcommand{\visctext}{The single laminar calculation uses the medium axial grid, 96 radially clustered cells and a 300~K no-slip wall. The inlet total pressure is one tenth of the Euler value. Sutherland viscosity uses $\mu=1.458\times10^{-6}T^{3/2}/(T+110.4)$ in SI units. A polynomial fit to $k=c_p\mu/0.72$ over 50--650~K approximates a constant Prandtl number. Continuity oscillated at Courant number 5. After saving iteration 2,420 we continued at 0.5 for 1,050 iterations.}
+
+\newcommand{\visctable}{\tab{lr}{Diagnostic & Value\\\midrule
+Final residual maximum & $3.02\times10^{-2}$\\
+Final mass imbalance (percent) & $2.13\times10^{-1}$\\
+Lowest sampled exit $u_x/a$ & 0.0103\\
+Final RMS fractional density change & $2.42\times10^{-4}$\\
+Cells below the 99 percent threshold at the wall & 62\\}
+}
+
+\newcommand{\visccomment}{\note{\textbf{Diagnostic only.} The residual and mass imbalance both exceed the limits. The near-wall exit flow is locally subsonic. We exclude this run from the performance comparison. No viscous grid study was performed.}}
+
+\newcommand{\conclusions}{\note{\textbf{The choice depends on the exit requirement.} On the fine grids the MOC design held the largest core flow angle to $0.78^\circ$, compared with $13.37^\circ$ for the cone. The cone gave the smaller core Mach range, 0.075 compared with 0.145.}\par The MOC result is closer to the design mean Mach and has the higher axial thrust coefficient. That advantage comes with a much longer diverging wall. The wider Mach range of the MOC case deserves attention before the contour is used as a uniform-flow test section. A useful next design step is to vary the throat transition while retaining the target exit area.}
+
+\newcommand{\runtimetext}{The production transcript for the coarse cone and the four refined grids spans 12~min 8~s including setup, output and interactive delays. It excludes the pilot and laminar runs. Elapsed time depends on the machine and reporting frequency.}

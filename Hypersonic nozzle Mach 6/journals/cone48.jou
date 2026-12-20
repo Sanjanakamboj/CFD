@@ -1,0 +1,39 @@
+/file/read-case cone48.msh
+/define/models/axisymmetric yes
+/mesh/check
+/mesh/quality
+/define/models/solver/density-based-implicit yes
+/define/models/viscous/inviscid yes
+/define/models/energy yes
+/define/operating-conditions/operating-pressure 0
+/define/materials/change-create air air yes ideal-gas yes constant 1004.675 yes 28.9652068
+/define/boundary-conditions/set/pressure-inlet inlet () p0 no 1000000 t0 no 600 quit
+/define/boundary-conditions/set/pressure-outlet outlet () gauge-pressure no 633.36 quit
+/solve/initialize/set-defaults/pressure 997100
+/solve/initialize/set-defaults/temperature 599.5
+/solve/initialize/set-defaults/x-velocity 31.63
+/solve/initialize/list-defaults
+/solve/initialize/initialize-flow
+/file/interpolate/read-data ok cone48.ip
+/report/surface-integrals/area-weighted-avg outlet () mach-number no
+/solve/monitors/residual/convergence-criteria 1e-14 1e-14 1e-14 1e-14
+/solve/set/courant-number 2
+/solve/iterate 12
+/solve/set/courant-number 6
+/report/summary yes cone48.txt
+/solve/iterate 700
+/report/surface-integrals/mass-weighted-avg outlet () mach-number no
+/report/fluxes/mass-flow no inlet outlet () no
+/file/interpolate/write-data cone48_a.ip no pressure x-velocity y-velocity temperature () no
+/file/export/ascii cone48_a_exit.csv (outlet) yes pressure temperature axial-velocity radial-velocity density mach-number total-pressure q yes
+/solve/iterate 150
+/report/surface-integrals/mass-weighted-avg outlet () mach-number no
+/report/fluxes/mass-flow no inlet outlet () no
+/file/interpolate/write-data cone48_b.ip no pressure x-velocity y-velocity temperature () no
+/file/export/ascii cone48_b_exit.csv (outlet) yes pressure temperature axial-velocity radial-velocity density mach-number total-pressure q yes
+/solve/iterate 150
+/report/surface-integrals/mass-weighted-avg outlet () mach-number no
+/report/fluxes/mass-flow no inlet outlet () no
+/file/interpolate/write-data cone48_c.ip no pressure x-velocity y-velocity temperature () no
+/file/export/ascii cone48_c_exit.csv (outlet) yes pressure temperature axial-velocity radial-velocity density mach-number total-pressure q yes
+/file/write-case-data cone48.cas.h5

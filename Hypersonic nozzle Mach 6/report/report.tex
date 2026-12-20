@@ -1,0 +1,199 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,graphicx,tabularx,booktabs,xcolor,enumitem,fancyhdr,titlesec}
+\usepackage[top=24mm,bottom=23mm,left=23mm,right=23mm,headheight=16pt]{geometry}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{112E44}\definecolor{sea}{HTML}{007775}\definecolor{rust}{HTML}{BC531C}\definecolor{mist}{HTML}{E6F2F0}
+\hypersetup{linkcolor=sea,citecolor=sea,urlcolor=sea,pdftitle={Design and CFD analysis of a Mach 6 axisymmetric nozzle},pdfauthor={Sanjana Rani}}
+\graphicspath{{../figures/}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}\bfseries SANJANA RANI\quad\color{ink}\mdseries Compressible flow}
+\fancyhead[R]{\sffamily\small\color{ink}December 2026}
+\fancyfoot[L]{\sffamily\small\color{ink}Mach 6 \quad / \quad Axisymmetric nozzle design}
+\fancyfoot[R]{\sffamily\color{sea}\bfseries\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\renewcommand{\arraystretch}{1.2}
+\setlist{nosep,leftmargin=1.5em}
+\titleformat{\section}{\sffamily\LARGE\bfseries\color{ink}}{\color{sea}\thesection}{.6em}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{sea}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{8pt}
+\titlespacing*{\subsection}{0pt}{8pt}{1pt}
+\newcommand{\page}[1]{\clearpage\section{#1}}
+\newcommand{\sub}[1]{\subsection*{#1}}
+\newcommand{\fig}[3][1]{\par\begin{center}\includegraphics[width=#1\linewidth]{#2}\end{center}\vspace{-4pt}\par{\small\color{ink}\textbf{\color{sea}Figure \refstepcounter{figure}\thefigure.} #3\par}}
+\newcommand{\note}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-20pt\relax}{\color{ink}#1}}\endgroup\par}
+\newcommand{\tab}[2]{\par\begingroup\small\setlength{\tabcolsep}{3.2pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}#1@{}}\toprule #2 \bottomrule\end{tabular*}\par\endgroup}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Cf}{C_{F,\mathrm{vac}}}
+\newcommand{\rt}{r_*}
+\newcommand{\degc}{^{\circ}}
+\newcommand{\Mo}{\overline M_e}
+\raggedbottom
+\input{numbers}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\thispagestyle{empty}
+{\sffamily\bfseries\color{sea}SANJANA RANI \hfill DECEMBER 2026}\par
+\vspace{8mm}{\color{sea}\hrule height 1.4pt}
+\vspace{7mm}
+{\sffamily\fontsize{27}{31}\selectfont\bfseries\color{ink}Design and CFD analysis of a\\Mach 6 axisymmetric nozzle\par}
+\vspace{3mm}
+{\sffamily\Large\color{sea}MOC-contoured vs conical\par}
+{\sffamily\large A 2026 study revisiting a 2022 B.E. project\par}
+\vspace{5mm}
+\note{A new study (December 2026) revisiting the topic of my 2022 B.E. final-year project, which used ANSYS Fluent. The original files are not preserved and no results from 2022 are reproduced here.}
+\vspace{4mm}
+\includegraphics[width=\linewidth]{mach}
+\vfill
+{\large\sffamily\bfseries\color{ink}What does the longer contour buy?}\par
+\headline
+\vfill
+{\sffamily\small\color{sea}ANSYS Fluent 2027 R1\hfill Perfect-gas air\quad / \quad Steady axisymmetric flow}
+\page{Question and scope}
+Two nozzles have identical throats and exit areas. One turns the expanding gas back towards the axis. The other keeps a constant wall angle beyond the throat arc. How much does that difference affect the direction, uniformity and axial momentum of the exit flow?
+
+This study returns to the topic of my 2022 undergraduate project at Chandigarh University. I designed new contours and generated new meshes for the December 2026 calculations. The comparison uses one solver and one design point. The earlier project provides historical context only.
+\sub{What the comparison measures}
+The two slip-wall cases isolate geometric effects in the Euler equations. Three successively refined grids per contour allow the measured differences to be compared with the changes under refinement. A seventh calculation introduces laminar transport and a cold wall on the contoured nozzle.
+\summarytable
+\sub{How to read the evidence}
+Section~\ref{theory} defines the one-dimensional reference. Sections~\ref{design} and~\ref{verification} distinguish the mathematical design from the wall supplied to Fluent. Sections~\ref{solver}--\ref{gci} describe the numerical checks. Sections~\ref{flow}--\ref{visc} compare the measured fields. The final sections discuss evidence limits and give reproduction steps.
+\note{\textbf{Two distinct targets.} A mass-weighted mean close to Mach 6 can coexist with substantial radial variation. The core here covers $0\le r/r_e<0.9$. Its Mach range and largest absolute flow angle quantify uniformity separately from the mean.}
+\page{Isentropic reference}\label{theory}
+The perfect-gas model uses $\gamma=1.4$, $R=287.05$~J/(kg\,K) and $c_p=1004.675$~J/(kg\,K). Conservation of stagnation enthalpy and the isentropic pressure law give \cite{nasa}
+\[
+ \tau=\frac{T}{T_0}=\left(1+\frac{\gamma-1}{2}M^2\right)^{-1},\quad
+ \frac{p}{p_0}=\tau^{\gamma/(\gamma-1)},\quad
+ \frac{\rho}{\rho_0}=\tau^{1/(\gamma-1)}.
+\]
+With sonic area $A_*$ the area relation is
+\[
+ \frac{A}{A_*}=\frac{1}{M}
+ \left[\frac{2}{\gamma+1}\left(1+\frac{\gamma-1}{2}M^2\right)\right]^{\frac{\gamma+1}{2(\gamma-1)}}.
+\]
+The inversion uses the subsonic root upstream and the supersonic root downstream. A Mach 6 target sets the area ratio, but this calculation cannot distinguish two contours of the same exit area.
+\reftable
+\sub{Mass flow and thrust}
+The ideal choked mass flow and the measured discharge coefficient are
+\[
+ \dot m_*=\frac{p_0 A_*}{\sqrt{T_0}}\sqrt{\frac{\gamma}{R}}
+ \left(\frac{2}{\gamma+1}\right)^{\frac{\gamma+1}{2(\gamma-1)}},\qquad
+ C_d=\frac{\dot m_{\rm in}}{\dot m_*}.
+\]
+For an exit normal to $x$, the vacuum coefficient uses axial momentum and absolute static pressure. At zero ambient pressure,
+\[
+ \Cf=\frac{1}{p_0 A_*}\int_{A_e}(\rho u_x^2+p)\,\dd A.
+\]
+The ideal uniform-flow estimate is $(1+\gamma M_e^2)(p_e/p_0)A_e/A_*$. For a radial source flow model, averaging $\cos\theta$ over a spherical cap gives $\lambda=(1+\cos15^\circ)/2$. We apply this factor only to the ideal momentum term. Both estimates omit wall friction and multidimensional pressure variations.
+\page{Two walls for one exit area}\label{design}
+The common inlet is a straight duct of radius $3\rt$ followed by a $30^\circ$ contraction. Circular arcs of radius $2\rt$ round both sides of the throat. Here $\rt=10$~mm and $x=0$ marks the minimum area. The inlet lies at $x/\rt=-6$. Downstream the cone leaves its arc at $15^\circ$ and runs straight to the design exit radius.
+\fig{contours}{The upper view shows selected outgoing characteristics and the terminal characteristic. The lower view enlarges the transition from the common circular throat. Axial and radial plot scales differ.}
+\sub{Choice of the contoured wall}
+\designtext
+The two nozzles differ in both length and contour. The cone is a compact baseline. The MOC construction trades additional length for a gradual return to parallel flow. Wall length also matters for viscous losses, which a slip-wall model omits.
+\page{Characteristic construction}\label{verification}
+\sub{Inverse axisymmetric design}
+Following the centreline-design approach used in wind-tunnel nozzle work \cite{sivells}, the independent coordinate $\xi$ starts at the design sonic point in units of $\rt$. This implementation prescribes
+\[
+ M_a(\xi)=6-5\,[\max(0,1-\xi/24)]^{2.35}.
+\]
+The exponent is a design choice. It smooths the approach to uniform axial Mach. Set $\mu=\sin^{-1}(1/M)$, $\theta=\tan^{-1}(u_r/u_x)$ and $\nu$ equal to the Prandtl--Meyer expansion angle. For the two characteristic families the code uses
+\[
+ \frac{\dd r}{\dd x}=\tan(\theta\pm\mu),\qquad
+ \frac{\dd(\theta\mp\nu)}{\dd x}=\mp\frac{\sin\mu\sin\theta}{r\cos(\theta\pm\mu)}.
+\]
+Each step intersects a forward and a backward ray from adjacent points. Five predictor--corrector updates average the slopes and source terms. The axis limit is $\theta/r=(\dd\nu_a/\dd x)/(2\tan\mu)$. Integrating the mass flux across each outgoing ray locates the streamline carrying the ideal choked flow.
+\sub{Throat treatment}
+This inverse construction avoids prescribing a transonic starting line. A short straight tangent connects the throat arc to the computed supersonic streamline after an axial translation. The ideal net therefore checks the downstream design. Fluent resolves the actual rounded throat and any waves caused by the join.
+\designchecks
+\note{The planar check uses a centred expansion fan at Mach 2.4 followed by reflected characteristics. Only the planar check uses a two-dimensional height ratio. The axisymmetric wall uses the square of the radius ratio.}
+\page{Fluent model and grids}\label{solver}
+The calculations use the steady, density-based implicit solver in ANSYS Fluent 2027 R1, double precision, on four solver processes. Fluent integrates the axisymmetric conservation equations on a meridional mesh. The centreline is an axis boundary. The inviscid wall is impermeable and permits slip. The spatial flow scheme is second-order upwind.
+\sub{Boundary conditions}
+The operating pressure is zero. The inlet imposes total pressure and temperature with flow normal to the inlet. The pressure outlet uses the ideal exit static pressure as its reference. We check the local normal Mach number because subsonic portions of the exit can respond to this setting.
+\bctable
+\fig{mesh}{The coarse Euler mesh resolves the contraction and the two throat arcs. The laminar mesh uses the medium axial spacing with extra radial cells near the wall. The two panels cover different parts of the nozzle.}
+\sub{Initialisation and iteration}
+Each grid starts with its own isentropic field. The initial velocity follows the local scaled-radius lines, so that $u_r/u_x=(r/r_w)\,\dd r_w/\dd x$. This gives the prescribed speed magnitude and an initially supersonic exit. The independent starts avoid transferring an existing grid's numerical error. The Euler cases take 12 iterations at Courant number 2 and continue at 6.
+\page{Convergence and conservation}\label{checks}
+\sub{Acceptance rules}
+The earlier workflow proposed physical flow-through windows for a time-marching code. A steady implicit iteration in Fluent has no fixed physical duration. Here we use three saved checkpoints per case and require the relative range of both boundary flow rates, $\Mo$ and a checkpoint estimate of $\Cf$ to be below $10^{-4}$. The denominator is the magnitude of the last sample. We also require
+\[
+ \epsilon_m=\frac{|\dot m_i+\dot m_o|}{|\dot m_i|}<10^{-3},\qquad
+ D_k=\sqrt{\frac{1}{N}\sum_j\left(\frac{\rho_{j,k}-\rho_{j,k-1}}{\rho_{j,k}}\right)^2}<10^{-5}.
+\]
+Fluent reports signed fluxes. The final maximum of the continuity, two momentum and energy residuals must be below $10^{-5}$. We check whether the density change decreases and whether every sampled exit face has $u_x/a>1$. A near-wall exception affects interpretation of the laminar case.
+\convtable
+\fig{residuals}{Largest of the four scaled residuals. The dotted line marks the reporting threshold. Additional iterations check stability once the residuals fall below it.}
+\convtext
+\page{Grid sensitivity}\label{gci}
+The Euler meshes have $120\times24$, $240\times48$ and $480\times96$ cells. Each refinement doubles the axial and radial counts while preserving the grading. Radial spacing is uniform at each Euler station. A polynomial map concentrates axial stations around the throat. The solution on each grid uses the same model and boundary values.
+\qualitytable
+\sub{What a three-grid sequence supports}
+Use $\phi_1,\phi_2,\phi_3$ for fine, medium and coarse values. For monotone sequences the equal-ratio form of the grid convergence index \cite{celik} gives
+\[
+ p=\log_2\left|\frac{\phi_3-\phi_2}{\phi_2-\phi_1}\right|,\quad
+ \phi_{\infty}=\phi_1+\frac{\phi_1-\phi_2}{2^p-1},\quad
+ {\rm GCI}_1=1.25\left|\frac{\phi_1-\phi_{\infty}}{\phi_1}\right|.
+\]
+We report GCI as a percentage. An oscillating sequence, a zero difference or an observed order outside $[0.5,3]$ leaves the estimate unresolved. We retain the signed fine-minus-medium difference in those rows.
+\gcitable
+\gcitext
+\page{What changes with resolution}
+\fig{grid}{Steady Euler values at three resolutions per nozzle. Each panel has its own scale. The core range is the difference between the largest and smallest Mach numbers inside $0.9r_e$.}
+\gridtext
+\sub{Throat flow}
+At a curved throat, neither the sonic surface nor the velocity profile has to coincide with the uniform one-dimensional model. Hall \cite{hall} analysed throat flow by expanding in inverse powers of the normalised radius of curvature. Kliegel and Levine \cite{kliegel} considered small radii. The original coefficient expansions and their applicable ranges could not both be checked from accessible text. For that reason the comparison here uses the ideal choked mass flow and computed $C_d$, without attributing a numerical correction to either paper.
+\page{Flow through the two nozzles}\label{flow}
+\fig{mach}{Meridional Mach fields on the fine grids. Each panel uses the same colour scale and its own axial scale. White lines mark integer Mach numbers from 1 through 6 where present. The solid outline is the nozzle wall.}
+\flowtext
+\fig{axis}{First radial cell adjacent to the axis in the fine MOC case and the prescribed axis distribution, with the design coordinate translated to the modelled contour. The near-axis cell value is an approximation to the centreline limit.}
+\page{Comparison with quasi-1D theory}
+At every axial cell column we calculate the area mean using annular areas and the mass mean using $\rho u_x\,\dd A$. Each column is compared with the isentropic state at the interpolated wall area. These are section averages. They retain the effects of radial nonuniformity and local flow inclination.
+\fig[.93]{theory}{Fine-grid values. Dots show selected mass averages for readability. All columns enter the deviation calculation. The pressure axis is logarithmic.}
+\theorytext
+\page{Exit profiles and thrust}
+\fig{exit}{Exit face values on the fine grids. Shading identifies the outer 10\% of the radius excluded only from the core statistics. Dotted lines indicate the design Mach and axial direction.}
+\exittable
+\exittext
+\sub{Context from a measured facility}
+The NASA Lewis calibration \cite{lewis} reported a free-stream Mach number of $6.05\pm0.02$ at its nominal Mach 6 condition. That facility used a different working-gas preparation, contour and operating point. Its measurement illustrates the use of a uniform core in tunnel calibration. The present results have no matched experimental validation.
+\page{Laminar sensitivity}\label{visc}
+\visctext
+\fig{viscous}{The laminar profile is a snapshot of the final unconverged iterate. Its wall and stagnation pressure both differ from the Euler case. Symbols identify the individual annular samples.}
+\visctable
+\visccomment
+\page{Conclusions and limits}
+\conclusions
+\sub{Limits on interpretation}
+\begin{itemize}[itemsep=5pt]
+\item The calorically perfect gas assumes a constant heat capacity and excludes vibrational excitation, chemical change and condensation. The ideal exit temperature is only about 73~K. The model does not establish that a real air supply would stay single-phase.
+\item Steady axisymmetry suppresses azimuthal disturbances and time dependence. One solver and one nominal operating condition cannot establish robustness to a changed back pressure.
+\item The Euler wall excludes skin friction and heat transfer. The MOC contour includes no boundary-layer displacement correction. Pressure losses in a slip-wall calculation can reflect shock waves and numerical dissipation.
+\item The laminar assumption has no transition model. Sutherland viscosity is extrapolated at the cold end of the expansion. The one wall-clustered calculation has no independent refinement study.
+\item A three-grid estimate addresses discretisation only where the sequence supports it. It does not cover geometry modelling, the throat join, inflow uncertainty or the perfect-gas assumption.
+\end{itemize}
+\sub{Next checks}
+Repeat the viscous calculation on independently refined wall-normal and axial meshes. Extend the downstream domain to test the outlet's influence on near-wall flow. Hold the reservoir state fixed while changing the wall model to separate the effects of viscosity and pressure. A matched pressure survey and calibrated exit traverse would be needed to test the physical predictions.
+\page{Reproducing the study}
+\sub{Design and solution}
+\begin{enumerate}[itemsep=4pt]
+\item Run \texttt{python3 -m nozzle.contours} and then \texttt{python3 -m nozzle.mesh}. The first command checks the planar and axisymmetric designs. The second builds Fluent meshes and ASCII initial fields in metres.
+\item Run \texttt{python3 -m nozzle.journals}. Extract the resulting input archive in a new working directory. Use a fresh 2D double-precision Fluent 2027 R1 solver for each journal. Save a transcript per label. The production runs used four local processes.
+\item Place checkpoints and transcripts in \texttt{runs/} as described in the README. Run \texttt{python3 -m nozzle.reduce} and \texttt{python3 -m nozzle.publish}. The reduced station and exit profiles, residual histories and JSON tables remain in \texttt{results/}.
+\item Run \texttt{python3 -m pytest -q}. Rebuild this report from its own directory with two passes of \texttt{pdflatex report.tex}.
+\end{enumerate}
+\runtimetext
+\begingroup\small
+\renewcommand{\refname}{References}
+\begin{thebibliography}{9}
+\bibitem{nasa} NASA Glenn Research Center. \href{https://www.grc.nasa.gov/www/k-12/airplane/isentrop.html}{Isentropic flow equations}. Perfect-gas relations and sonic area.
+\bibitem{sivells} J. C. Sivells (1978). \emph{A Computer Program for the Aerodynamic Design of Axisymmetric and Planar Nozzles for Supersonic and Hypersonic Wind Tunnels}. AEDC-TR-78-63, December.
+\bibitem{celik} I. B. Celik et al. (2008). \href{https://doi.org/10.1115/1.2960953}{Procedure for estimation and reporting of uncertainty due to discretization in CFD applications}. \emph{Journal of Fluids Engineering}, 130, 078001.
+\bibitem{hall} I. M. Hall (1962). \href{https://doi.org/10.1093/qjmam/15.4.487}{Transonic flow in two-dimensional and axially-symmetric nozzles}. \emph{Quarterly Journal of Mechanics and Applied Mathematics}, 15, 487--508.
+\bibitem{kliegel} J. R. Kliegel and J. N. Levine (1969). \href{https://doi.org/10.2514/3.5355}{Transonic flow in small throat radius of curvature nozzles}. \emph{AIAA Journal}, 7, 1375--1378.
+\bibitem{lewis} R. R. Cullon and E. A. Lezberg (1972). \href{https://ntrs.nasa.gov/citations/19730002510}{Calibration of Lewis hypersonic tunnel facility at Mach 5, 6, and 7}. NASA TN D-7100, summary of results.
+\end{thebibliography}
+\endgroup
+\end{document}

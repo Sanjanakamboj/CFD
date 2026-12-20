@@ -1,0 +1,15 @@
+runs/
+*.trn
+*.h5
+*.zip
+__pycache__/
+.pytest_cache/
+*.aux
+*.toc
+*.out
+*.log
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+.DS_Store
+meshes/

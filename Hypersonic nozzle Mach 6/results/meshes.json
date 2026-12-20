@@ -1,0 +1,86 @@
+{
+  "moc24": {
+    "nx": 120,
+    "ny": 24,
+    "cells": 2880,
+    "max_nonorth_deg": 30.000000000000043,
+    "max_equiangle_skew": 0.3333333333333338,
+    "aspect_bound": 4.25092583764459,
+    "min_dy": 0.0004166666666666659,
+    "min_dx": 0.0011104166666666667,
+    "orthogonal_quality": 0.850923,
+    "fluent_aspect": 5.33325
+  },
+  "moc48": {
+    "nx": 240,
+    "ny": 48,
+    "cells": 11520,
+    "max_nonorth_deg": 30.00000000000014,
+    "max_equiangle_skew": 0.33333333333333487,
+    "aspect_bound": 4.206045500074676,
+    "min_dy": 0.0002083333333333312,
+    "min_dx": 0.0005401041666666666,
+    "orthogonal_quality": 0.858222,
+    "fluent_aspect": 5.36297
+  },
+  "moc96": {
+    "nx": 480,
+    "ny": 96,
+    "cells": 46080,
+    "max_nonorth_deg": 30.00000000000047,
+    "max_equiangle_skew": 0.33333333333333853,
+    "aspect_bound": 4.2110575229752,
+    "min_dy": 0.0001041666666666656,
+    "min_dx": 0.00026627604166666667,
+    "orthogonal_quality": 0.862064,
+    "fluent_aspect": 5.39074
+  },
+  "cone24": {
+    "nx": 120,
+    "ny": 24,
+    "cells": 2880,
+    "max_nonorth_deg": 30.000000000000043,
+    "max_equiangle_skew": 0.3333333333333338,
+    "aspect_bound": 3.706534600770755,
+    "min_dy": 0.0004166666666666659,
+    "min_dx": 0.0004174283862236779,
+    "orthogonal_quality": 0.850923,
+    "fluent_aspect": 5.33325
+  },
+  "cone48": {
+    "nx": 240,
+    "ny": 48,
+    "cells": 11520,
+    "max_nonorth_deg": 30.00000000000014,
+    "max_equiangle_skew": 0.33333333333333487,
+    "aspect_bound": 3.6455303423017855,
+    "min_dy": 0.0002083333333333312,
+    "min_dx": 0.00020330308440153202,
+    "orthogonal_quality": 0.858222,
+    "fluent_aspect": 5.36297
+  },
+  "cone96": {
+    "nx": 480,
+    "ny": 96,
+    "cells": 46080,
+    "max_nonorth_deg": 30.00000000000047,
+    "max_equiangle_skew": 0.33333333333333853,
+    "aspect_bound": 3.6150282130673075,
+    "min_dy": 0.0001041666666666656,
+    "min_dx": 0.00010029876502318928,
+    "orthogonal_quality": 0.862064,
+    "fluent_aspect": 5.39074
+  },
+  "lam": {
+    "nx": 240,
+    "ny": 96,
+    "cells": 23040,
+    "max_nonorth_deg": 30.00000000000014,
+    "max_equiangle_skew": 0.33333333333333487,
+    "aspect_bound": 205.96086909576945,
+    "min_dy": 4.254494958335145e-06,
+    "min_dx": 0.0005401041666666666,
+    "orthogonal_quality": 0.414252,
+    "fluent_aspect": 231.882
+  }
+}
