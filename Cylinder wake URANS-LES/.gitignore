@@ -1,0 +1,7 @@
+# OpenFOAM run directories (regenerate with reproduce.sh)
+runs/
+# Python / OS clutter
+__pycache__/
+.pytest_cache/
+*.pyc
+.DS_Store

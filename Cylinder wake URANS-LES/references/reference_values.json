@@ -1,0 +1,76 @@
+{
+  "_note": "Published reference values for flow past a circular cylinder at Re = 3900 (unless stated). Values for Ma et al., Parnaudeau et al., Kravchenko & Moin, Breuer, Norberg and Lourenco & Shih are taken as tabulated in Lehmkuhl et al. (2013), Table I (p. 085109-5); 'where' gives the exact location. C_pb values are given with sign (C_pb = -(-C_pb) as tabulated). See references/README.md for full citations.",
+  "sources": {
+    "lehmkuhl2013": {"short": "Lehmkuhl 2013 DNS", "type": "DNS", "Lz": "pi D", "cite": "Lehmkuhl, Rodriguez, Borrell & Oliva (2013) Phys. Fluids 25, 085109, doi:10.1063/1.4818641"},
+    "ma2000_II": {"short": "Ma 2000 DNS, Lz=πD", "type": "DNS", "Lz": "pi D", "cite": "Ma, Karamanos & Karniadakis (2000) J. Fluid Mech. 410, 29-65, doi:10.1017/S0022112099007934 (Case II)"},
+    "ma2000_I": {"short": "Ma 2000 DNS, Lz=2πD", "type": "DNS", "Lz": "2 pi D", "cite": "Ma, Karamanos & Karniadakis (2000) J. Fluid Mech. 410, 29-65, doi:10.1017/S0022112099007934 (Case I)"},
+    "dong2006": {"short": "Dong 2006 DNS", "type": "DNS", "Lz": "pi D", "cite": "Dong, Karniadakis, Ekmekci & Rockwell (2006) J. Fluid Mech. 569, 185-207, doi:10.1017/S0022112006002606"},
+    "parnaudeau2008": {"short": "Parnaudeau 2008 PIV/HWA", "type": "experiment", "cite": "Parnaudeau, Carlier, Heitz & Lamballais (2008) Phys. Fluids 20, 085101, doi:10.1063/1.2957018"},
+    "km2000": {"short": "Kravchenko & Moin 2000 LES", "type": "LES", "Lz": "pi D", "cite": "Kravchenko & Moin (2000) Phys. Fluids 12, 403-417, doi:10.1063/1.870318"},
+    "breuer1998": {"short": "Breuer 1998 LES", "type": "LES", "Lz": "pi D", "cite": "Breuer (1998) Int. J. Numer. Meth. Fluids 28, 1281-1302"},
+    "norberg": {"short": "Norberg exp. (Re=4020)", "type": "experiment", "cite": "Norberg (1987), Chalmers Univ. Publ. 87/2; values at Re = 4020 as quoted by Kravchenko & Moin (2000) and tabulated by Lehmkuhl et al. (2013), Table I, footnote a"},
+    "lourenco_shih": {"short": "Lourenco & Shih exp.", "type": "experiment", "cite": "Lourenco & Shih (1993), unpublished PIV data, as summarised by Mittal (1995) CTR Annual Research Briefs pp. 107-116, Table 1, and tabulated by Lehmkuhl et al. (2013), Table I, footnote b"}
+  },
+  "primary": {"St": "lehmkuhl2013", "Cd": "lehmkuhl2013", "Cpb": "lehmkuhl2013", "Lr": "lehmkuhl2013", "Umin": "lehmkuhl2013", "theta_sep": "lehmkuhl2013"},
+  "metrics": {
+    "St": [
+      {"source": "lehmkuhl2013", "value": 0.215, "where": "L13 Table I (858 shedding cycles)"},
+      {"source": "ma2000_II", "value": 0.219, "where": "L13 Table I"},
+      {"source": "ma2000_I", "value": 0.203, "where": "L13 Table I"},
+      {"source": "parnaudeau2008", "value": 0.208, "where": "L13 Table I"},
+      {"source": "km2000", "value": 0.21, "where": "L13 Table I"},
+      {"source": "breuer1998", "value": 0.215, "where": "L13 Table I"}
+    ],
+    "Cd": [
+      {"source": "lehmkuhl2013", "value": 1.015, "where": "L13 Table I"},
+      {"source": "ma2000_II", "value": 0.84, "where": "L13 Table I"},
+      {"source": "ma2000_I", "value": 0.96, "where": "L13 Table I"},
+      {"source": "km2000", "value": 1.04, "where": "L13 Table I"},
+      {"source": "breuer1998", "value": 1.016, "where": "L13 Table I"},
+      {"source": "norberg", "value": 0.98, "where": "L13 Table I, footnote a (Re = 4020)"},
+      {"source": "lourenco_shih", "value": 0.98, "where": "L13 Table I, footnote b"}
+    ],
+    "Cpb": [
+      {"source": "lehmkuhl2013", "value": -0.935, "where": "L13 Table I"},
+      {"source": "ma2000_II", "value": -0.88, "where": "L13 Table I"},
+      {"source": "dong2006", "value": -0.88, "where": "Dong et al. 2006, p. 188 (U-type solution)"},
+      {"source": "km2000", "value": -0.94, "where": "L13 Table I"},
+      {"source": "breuer1998", "value": -0.941, "where": "L13 Table I"},
+      {"source": "norberg", "value": -0.88, "where": "L13 Table I, footnote a (Re = 4020)"},
+      {"source": "lourenco_shih", "value": -0.9, "where": "L13 Table I, footnote b"}
+    ],
+    "Lr": [
+      {"source": "lehmkuhl2013", "value": 1.36, "where": "L13 Table I (long-term average; modes L/H: 1.55/1.26)"},
+      {"source": "ma2000_II", "value": 1.59, "where": "L13 Table I"},
+      {"source": "ma2000_I", "value": 1.12, "where": "L13 Table I"},
+      {"source": "dong2006", "value": 1.36, "where": "Dong et al. 2006, p. 194"},
+      {"source": "parnaudeau2008", "value": 1.51, "where": "L13 Table I (PIV)"},
+      {"source": "km2000", "value": 1.35, "where": "L13 Table I"},
+      {"source": "breuer1998", "value": 1.372, "where": "L13 Table I"}
+    ],
+    "Umin": [
+      {"source": "lehmkuhl2013", "value": -0.261, "where": "L13 Table II, at x/D = 1.396"},
+      {"source": "dong2006", "value": -0.291, "where": "Dong et al. 2006, p. 193"}
+    ],
+    "theta_sep": [
+      {"source": "lehmkuhl2013", "value": 88.0, "where": "L13 Table I"},
+      {"source": "km2000", "value": 88.0, "where": "L13 Table I"},
+      {"source": "breuer1998", "value": 87.4, "where": "L13 Table I"},
+      {"source": "lourenco_shih", "value": 85.0, "where": "L13 Table I, footnote b"}
+    ]
+  },
+  "peak_stresses_lehmkuhl2013": {
+    "_where": "L13 Table II, long-term average (location x/D, y/D)",
+    "uu_max": {"value": 0.237, "x": 1.576, "y": 0.31},
+    "vv_max": {"value": 0.468, "x": 2.00, "y": 0.0},
+    "uv_min": {"value": -0.125, "x": 1.941, "y": 0.391}
+  },
+  "curves": {
+    "centreline": [
+      {"file": "digitised/Parnaudeau2008_centerline_u.csv", "label": "Parnaudeau 2008 PIV (digitised by Zhang et al. 2026)"}
+    ],
+    "U_1.06": [
+      {"file": "digitised/Parnaudeau2008_u_profile_x1.06.csv", "label": "Parnaudeau 2008 PIV (digitised by Zhang et al. 2026)"}
+    ]
+  }
+}
