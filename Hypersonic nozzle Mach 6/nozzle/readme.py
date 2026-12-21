@@ -3,6 +3,7 @@ a=loadj('summary');s=a['runs'];g=a['gci'];z=a['contrast'];w=s['lam']
 m=s['moc96'];c=s['cone96']
 def compact(x):
     return f"{x['gci_pct']:.4g}%" if 'gci_pct' in x else 'Unresolved'
+note='A new study (December 2026) revisiting the topic of my 2022 B.E. final-year project, which used ANSYS Fluent. The original files are not preserved and no results from 2022 are reproduced here.'
 table="""| Fine-grid metric | Contoured | Conical |
 |---|---:|---:|
 """
@@ -15,6 +16,8 @@ table+=f"""| Diverging length / throat radius | {a['design']['trials']['12']['le
 """
 limitations=f"""The single laminar run failed the acceptance checks after {w['iteration']:,} iterations. Its residual maximum was {w['peak_residual']:.3g}. It provides no accepted viscous performance change and has no mesh study. A no-slip wall can produce locally subsonic flow at the exit. The main study assumes steady axisymmetry, a calorically perfect gas and slip walls. Condensation at a nominal {a['reference']['exit_T']:.1f} K, transition, real-gas effects and displacement correction of the MOC wall are outside this model. Near-wall Sutherland transport is extrapolated at low temperature. The theory comparison uses ideal choking. No measured dataset with these conditions or verified original finite-curvature coefficient formula was used."""
 (root/'README.md').write_text(f"""# Mach 6 axisymmetric nozzle study
+
+{note}
 
 [Technical report](report/report.pdf) · [Results and checks](results/summary.json) · [Run instructions](#reproduction)
 
