@@ -68,7 +68,7 @@ def summary():
     js('convergence',cv)
     js('gci',g)
     design=loadj('design')
-    results=dict(study='New 2026 study revisiting a 2022 topic',reference=refs(),mesh=mesh,design=design,runs=s,convergence=cv,gci=g)
+    results=dict(study='Mach 6 axisymmetric nozzle study, December 2026',reference=refs(),mesh=mesh,design=design,runs=s,convergence=cv,gci=g)
     if 'moc96' in s and 'cone96' in s:
         m=s['moc96'];c=s['cone96']
         d=np.genfromtxt(res/'moc96_stations.csv',delimiter=',',names=True)

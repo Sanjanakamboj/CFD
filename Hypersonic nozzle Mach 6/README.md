@@ -1,7 +1,5 @@
 # Mach 6 axisymmetric nozzle study
 
-A new study (December 2026) revisiting the topic of my 2022 B.E. final-year project, which used ANSYS Fluent. The original files are not preserved and no results from 2022 are reproduced here.
-
 [Technical report](report/report.pdf) · [Results and checks](results/summary.json) · [Run instructions](#reproduction)
 
 The MOC wall aligns the flow more closely with the axis. The cone is shorter and has a narrower spread of Mach numbers over its inner 90% of radius. The fine-grid thrust coefficient of the MOC nozzle is 1.79% higher. The Euler results below use converged ANSYS Fluent 2027 R1 runs.
